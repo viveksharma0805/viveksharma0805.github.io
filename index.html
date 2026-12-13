@@ -79,6 +79,15 @@ mark{color:inherit;padding:1px 3px;border-radius:2px;-webkit-box-decoration-brea
 .k-local{background:var(--panel);box-shadow:inset 0 -2px 0 #8A8C92}
 .k-llm{background:var(--acc-bg);box-shadow:inset 0 -2px 0 var(--acc)}
 .k-rev{background:#fff;outline:1.5px dashed var(--ink);outline-offset:-1px}
+.demo-hint{display:none}
+.js-demo .demo-hint{display:inline}
+.js-demo .json li[data-f]{cursor:pointer;border-radius:3px}
+.js-demo .json li[data-f]:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.json li.on{background:var(--acc-bg)}
+mark.on{background:var(--acc);color:#fff;box-shadow:none;outline:none}
+.has-on mark:not(.on){opacity:.6}
+.has-on .json li[data-f]:not(.on){opacity:.55}
+@media (prefers-reduced-motion:no-preference){mark,.json li{transition:opacity .15s,background-color .15s}}
 .json{background:var(--panel);min-width:0}
 .json ol{list-style:none;margin:0;padding:12px 14px 14px;font-family:var(--mono);font-size:13px;line-height:1.5}
 .json li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:0 0 5px;align-items:baseline}
@@ -267,22 +276,22 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
       <div class="pane-h"><span>lease_agreement_0412.pdf</span><span>p. 1 of 186</span></div>
       <div class="lease-body">
         <h4>AIRCRAFT OPERATING LEASE</h4>
-        <p><span class="cl">1.1</span>This Agreement is made between <mark class="k-local">Northwind Aviation DAC</mark> (the Lessor) and <mark class="k-local">Skyline Air Ltd</mark> (the Lessee) for one <mark class="k-llm">Airbus A320neo, MSN 8812</mark>.</p>
-        <p><span class="cl">4.2</span>The Term shall be <mark class="k-llm">one hundred and forty-four months</mark> from <mark class="k-llm">the fifteenth day of March 2027</mark>, with Basic Rent of <mark class="k-llm">USD 365,000</mark> payable monthly in advance.</p>
-        <p><span class="cl">17.3</span>On return, the engines shall be in <mark class="k-rev">half-life condition</mark> save as otherwise agreed.</p>
+        <p><span class="cl">1.1</span>This Agreement is made between <mark data-f="lessor" class="k-local">Northwind Aviation DAC</mark> (the Lessor) and <mark data-f="lessee" class="k-local">Skyline Air Ltd</mark> (the Lessee) for one <mark data-f="asset" class="k-llm">Airbus A320neo, MSN 8812</mark>.</p>
+        <p><span class="cl">4.2</span>The Term shall be <mark data-f="term" class="k-llm">one hundred and forty-four months</mark> from <mark data-f="delivery" class="k-llm">the fifteenth day of March 2027</mark>, with Basic Rent of <mark data-f="rent" class="k-llm">USD 365,000</mark> payable monthly in advance.</p>
+        <p><span class="cl">17.3</span>On return, the engines shall be in <mark data-f="return" class="k-rev">half-life condition</mark> save as otherwise agreed.</p>
       </div>
     </div>
     <div class="json">
       <div class="pane-h"><span>extracted.json</span><span>7 fields</span></div>
       <ol>
         <li class="br"><code>{</code></li>
-        <li><code><span class="kk">"lessor":</span> "Northwind Aviation DAC",</code><span class="tag k-local">local</span></li>
-        <li><code><span class="kk">"lessee":</span> "Skyline Air Ltd",</code><span class="tag k-local">local</span></li>
-        <li><code><span class="kk">"asset":</span> "A320neo, MSN 8812",</code><span class="tag k-llm">llm</span></li>
-        <li><code><span class="kk">"term":</span> "144 months",</code><span class="tag k-llm">llm</span></li>
-        <li><code><span class="kk">"delivery":</span> "15-03-2027",</code><span class="tag k-llm">llm</span></li>
-        <li><code><span class="kk">"rent":</span> 365000,</code><span class="tag k-llm">llm</span></li>
-        <li><code><span class="kk">"return":</span> "half-life (ambiguous)"</code><span class="tag k-rev">review</span></li>
+        <li data-f="lessor"><code><span class="kk">"lessor":</span> "Northwind Aviation DAC",</code><span class="tag k-local">local</span></li>
+        <li data-f="lessee"><code><span class="kk">"lessee":</span> "Skyline Air Ltd",</code><span class="tag k-local">local</span></li>
+        <li data-f="asset"><code><span class="kk">"asset":</span> "A320neo, MSN 8812",</code><span class="tag k-llm">llm</span></li>
+        <li data-f="term"><code><span class="kk">"term":</span> "144 months",</code><span class="tag k-llm">llm</span></li>
+        <li data-f="delivery"><code><span class="kk">"delivery":</span> "15-03-2027",</code><span class="tag k-llm">llm</span></li>
+        <li data-f="rent"><code><span class="kk">"rent":</span> 365000,</code><span class="tag k-llm">llm</span></li>
+        <li data-f="return"><code><span class="kk">"return":</span> "half-life (ambiguous)"</code><span class="tag k-rev">review</span></li>
         <li class="br"><code>}</code></li>
       </ol>
     </div>
@@ -292,7 +301,7 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
       <li><span class="sw k-rev" aria-hidden="true"></span>human review</li>
     </ul>
   </div>
-  <figcaption>Illustrative example with made-up parties.</figcaption>
+  <figcaption>Illustrative example with made-up parties.<span class="demo-hint"> Hover or tap a JSON field to see the clause it came from.</span></figcaption>
 </figure>
 </section>
 
@@ -607,6 +616,27 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
       .catch(function(){ msg.textContent = 'Network error. Please email viveksharma0805@gmail.com.'; })
       .then(function(){ btn.disabled = false; btn.textContent = 'Send message'; });
   });
+})();
+</script>
+<script>
+(function(){
+  var box=document.querySelector('.demo-box'); if(!box) return;
+  document.documentElement.classList.add('js-demo');
+  var items=box.querySelectorAll('.json li[data-f]');
+  function show(k){
+    box.querySelectorAll('.on').forEach(function(e){e.classList.remove('on')});
+    box.classList.toggle('has-on',!!k);
+    if(!k) return;
+    box.querySelectorAll('[data-f="'+k+'"]').forEach(function(e){e.classList.add('on')});
+  }
+  items.forEach(function(li){
+    li.tabIndex=0; li.setAttribute('role','button');
+    li.setAttribute('aria-label','Show source clause for '+li.dataset.f);
+    li.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(li.dataset.f)});
+    li.addEventListener('focus',function(){show(li.dataset.f)});
+    li.addEventListener('click',function(){show(li.dataset.f)});
+  });
+  box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')show(null)});
 })();
 </script>
 </body>

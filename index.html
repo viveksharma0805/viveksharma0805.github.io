@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#FAFAF9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230E6A58'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EVS%3C/text%3E%3C/svg%3E">
 <noscript><style>.photo img{display:none}.photo::after{content:"";position:absolute;inset:0;background:url(photo.jpg) center/cover no-repeat}</style></noscript>
+<script>if(window.HTMLDialogElement&&document.createElement('dialog').showModal)document.documentElement.classList.add('js-cats');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,10 +29,12 @@
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+html.dlg-open{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
 a{color:var(--acc);text-underline-offset:2px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
 h1,h2,h3,h4{line-height:1.25;font-weight:600;margin:0}
 h1{font-size:30px}
 h2{font-size:23px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}
@@ -44,20 +47,15 @@ code{background:var(--panel);padding:1px 5px;border-radius:3px;white-space:nowra
 .skip{position:absolute;left:-999px}
 .skip:focus{left:16px;top:16px;background:#fff;padding:8px 12px;z-index:9}
 
-.page{max-width:1080px;margin:0 auto;padding:40px 16px 80px;display:grid;grid-template-columns:184px minmax(0,1fr);gap:56px}
-.toc{position:sticky;top:32px;align-self:start;font-size:14.5px}
-.toc .m{display:block;color:var(--mute);font-size:12px;margin-bottom:10px}
-.toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}
-.toc li{margin:0}
-.toc a{display:block;padding:4px 0 4px 14px;color:var(--ink);text-decoration:none}
-.toc a:hover{color:var(--acc)}
-.toc-m{display:none}
-main{max-width:720px;min-width:0}
+.page{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+.topnav{display:flex;justify-content:flex-end;gap:20px;font-size:15px;margin:0 0 20px}
+.topnav a{color:var(--ink);text-decoration:none;padding:4px 0}
+.topnav a:hover{color:var(--acc);text-decoration:underline}
 
 /* header */
-.head{display:flex;gap:22px;align-items:flex-start}
-.photo{flex:none;width:88px;height:88px;border-radius:6px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
-.photo span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:22px;color:var(--mute)}
+.head{display:flex;gap:22px;align-items:center}
+.photo{flex:none;width:96px;height:96px;border-radius:50%;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.photo span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:24px;color:var(--mute)}
 .photo img{position:relative;width:100%;height:100%;object-fit:cover;display:block;color:transparent;font-size:0}
 .role{color:var(--mute);margin:6px 0 0}
 .meta{font-family:var(--mono);font-size:13.5px;color:var(--mute);margin-top:6px}
@@ -102,6 +100,16 @@ mark.on{background:var(--acc);color:#fff;box-shadow:none;outline:none}
 .legend li{margin:0;display:flex;align-items:center;gap:8px}
 .sw{display:inline-block;width:22px;height:13px;border-radius:2px;flex:none}
 
+/* browse by category */
+.cats{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cats li{margin:0;display:flex}
+.cat{display:flex;flex-direction:column;gap:4px;width:100%;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+.cat:hover{border-color:var(--acc)}
+.cat:hover .cat-t{color:var(--acc)}
+.cat-t{font-size:18px;font-weight:600;line-height:1.3}
+.cat-s{font-size:15px;color:var(--mute);line-height:1.5}
+.cat-n{font-family:var(--mono);font-size:12.5px;color:var(--acc);margin-top:auto;padding-top:8px}
+
 /* status labels */
 .st{font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .st.ship{background:var(--acc-bg);border-color:transparent;color:var(--acc)}
@@ -143,26 +151,25 @@ svg text{font-family:var(--sans)}
 pre{font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--panel);padding:12px 14px;border-radius:4px;overflow-x:auto;margin:14px 0}
 .d-sm{display:none}
 
-/* lessons, also shipped */
+/* lessons, also shipped, experience */
 .plain li{margin:6px 0}
-.shipped{list-style:none;padding:0;margin:16px 0}
-.shipped li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
-.shipped li:first-child{border-top:1px solid var(--line)}
-.shipped strong{font-weight:600}
-.shipped p{margin:2px 0 0;font-size:15.5px;color:var(--mute)}
+.ship{padding:12px 0;border-bottom:1px solid var(--line)}
+.group-intro + .ship{border-top:1px solid var(--line);margin-top:16px}
+.ship h3{margin:0;font-size:17px}
+.ship p{margin:2px 0 0;font-size:15.5px;color:var(--mute)}
+.xp{margin:0 0 22px}
+.group-intro + .xp{margin-top:20px}
+.xp .when{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.xp h3{margin:0;font-size:17px}
+.xp p{margin:4px 0}
+.xp ul{margin:6px 0 0}
+.yr{color:var(--mute);margin-left:6px}
 
 /* log */
 .log{list-style:none;padding:0;margin:16px 0}
 .log li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);margin:0}
 .log time,.log .when{font-family:var(--mono);font-size:13.5px;color:var(--mute);padding-top:2px}
 .log .next{color:var(--acc)}
-
-/* experience */
-.xp{list-style:none;padding:0}
-.xp li{margin:0 0 22px}
-.xp .when{font-family:var(--mono);font-size:13px;color:var(--mute)}
-.xp h3{margin:0;font-size:17px}
-.xp p{margin:4px 0}
 
 /* contact */
 .links{list-style:none;padding:0;font-size:16px}
@@ -176,29 +183,58 @@ textarea{resize:vertical}
 button{font:inherit;font-weight:500;font-size:15.5px;background:var(--acc);color:#fff;border:0;border-radius:4px;padding:10px 18px;cursor:pointer;justify-self:start}
 button:disabled{opacity:.6}
 .hp{display:none}
-.yr{color:var(--mute);margin-left:6px}
 #formMsg{font-size:14.5px;margin:0}
 footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--mute)}
 
-@media (max-width:860px){
-  .page{display:block;padding-top:24px}
-  .toc{display:none}
-  .toc-m{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;margin:0 0 28px;font-size:15px}
-  .toc-m summary{cursor:pointer;padding:10px 14px;font-family:var(--mono);font-size:13px;color:var(--mute)}
-  .toc-m ol{margin:0;padding:0 14px 12px 34px}
-  .toc-m a{display:inline-block;padding:3px 0}
+/* with JS: the long-form copy is shown one item at a time in the dialog */
+.js-cats .longform{display:none}
+.viewer{padding:0;border:0;border-radius:8px;background:#fff;color:var(--ink);width:min(880px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;box-shadow:0 2px 6px rgba(23,24,27,.08),0 16px 40px rgba(23,24,27,.16)}
+.viewer::backdrop{background:rgba(23,24,27,.45)}
+@media (prefers-reduced-motion:no-preference){
+  .viewer[open]{animation:vfade .15s ease-out}
+  .viewer[open]::backdrop{animation:vfade .15s ease-out}
 }
+@keyframes vfade{from{opacity:0}}
+.vbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 12px 10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.vbar h2{margin:0;padding:0;border:0;font-size:20px;flex:1;min-width:0}
+.vbar .vback{margin-right:auto}
+.vbody{padding:20px 24px 28px}
+.vbody > article > :first-child{margin-top:0}
+.vbody .entry,.vbody .case,.vbody .ship,.vbody .xp{border:0;padding:0;margin:0;background:none}
+.vbody .ship h3,.vbody .xp h3{font-size:18.5px}
+.vbody .ship p{font-size:inherit;color:inherit;margin-top:10px}
+.vbody .xp .when{display:block;margin-bottom:4px}
+.vintro{margin:0 0 16px;color:var(--mute);font-size:16px}
+.btn2{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:15px;padding:7px 12px;line-height:1.3}
+.btn2:hover{border-color:var(--acc);color:var(--acc)}
+.btn2[aria-disabled=true]{opacity:.4;cursor:default;border-color:var(--line);color:var(--ink)}
+.vclose{width:38px;height:38px;padding:0;font-size:22px;line-height:1;flex:none}
+.track{display:flex;gap:12px;list-style:none;margin:0;padding:3px 3px 12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
+.track li{flex:0 0 calc((100% - 24px)/3);margin:0;display:flex;scroll-snap-align:start}
+.icard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;min-height:172px;padding:14px 16px;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;font-weight:400;font-size:15px;line-height:1.45}
+.icard:hover{border-color:var(--acc)}
+.icard .k{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.icard .t{font-size:16px;font-weight:600;line-height:1.3}
+.icard .s{color:var(--mute);font-size:14.5px}
+.icard .go{margin-top:auto;padding-top:4px;font-size:14px;color:var(--acc)}
+.carnav{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px}
+.carnav .pos{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-right:auto}
+
 @media (max-width:640px){
   .demo-box{grid-template-columns:1fr}
   .lease{border-right:0;border-bottom:1px solid var(--line)}
   .legend{flex-direction:column}
+  .cats{grid-template-columns:1fr}
+  .track li{flex-basis:82%}
+  .vbar{padding-left:16px}
+  .vbody{padding:16px 16px 24px}
 }
 @media (max-width:520px){
   body{font-size:16.5px}
   h1{font-size:26px}
   h2{font-size:21px;margin-top:52px}
   .head{gap:16px}
-  .photo{width:68px;height:68px}
+  .photo{width:80px;height:80px}
   .entry{padding:16px}
   .kv{grid-template-columns:1fr;gap:0}
   .kv dt{padding-top:8px}
@@ -215,42 +251,16 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
 <a class="skip" href="#main">Skip to content</a>
 <div class="page">
 
-<nav class="toc" aria-label="On this page">
-  <span class="m">On this page</span>
-  <ol>
-    <li><a href="#top">About</a></li>
-    <li><a href="#lease">Lease to JSON</a></li>
-    <li><a href="#lab">AI Builder Lab</a></li>
-    <li><a href="#cases">Case studies</a></li>
-    <li><a href="#lessons">Lessons</a></li>
-    <li><a href="#shipped">Also shipped</a></li>
-    <li><a href="#log">Log</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#certs">Education and certs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
+<nav class="topnav" aria-label="Main">
+  <a href="#work">Work</a>
+  <a href="#contact">Contact</a>
 </nav>
 
 <main id="main">
-<details class="toc-m">
-  <summary>Contents</summary>
-  <ol>
-    <li><a href="#lease">Lease to JSON</a></li>
-    <li><a href="#lab">AI Builder Lab</a></li>
-    <li><a href="#cases">Case studies</a></li>
-    <li><a href="#lessons">Lessons</a></li>
-    <li><a href="#shipped">Also shipped</a></li>
-    <li><a href="#log">Log</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#certs">Education and certs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ol>
-</details>
-
 <header id="top">
   <div class="head">
     <!-- TODO: real photo, no sunglasses -->
-    <div class="photo"><span aria-hidden="true">VS</span><img src="photo.jpg" alt="" width="88" height="88" onerror="this.remove()"></div>
+    <div class="photo"><span aria-hidden="true">VS</span><img src="photo.jpg" alt="" width="96" height="96" onerror="this.remove()"></div>
     <div>
       <h1>Vivek Sharma</h1>
       <p class="role">Solutions Consultant at Inpute, building applied AI on document workflows.</p>
@@ -305,11 +315,25 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
 </figure>
 </section>
 
-<section aria-labelledby="lab">
-<h2 id="lab">AI Builder Lab</h2>
-<p>Small projects I build in public, one at a time. Public or synthetic data only, never client documents. Each one gets an eval before I call it done.</p>
+<section aria-labelledby="work">
+<h2 id="work">Browse my work</h2>
+<p>Pick a category, then open any item for the full story.</p>
+<ul class="cats">
+  <li><a class="cat" href="#group-lab" data-group="group-lab"><span class="cat-t">AI projects</span><span class="cat-s">Small builds in public, on public or synthetic data, each with an eval.</span><span class="cat-n">3 projects</span></a></li>
+  <li><a class="cat" href="#group-cases" data-group="group-cases"><span class="cat-t">Client case studies</span><span class="cat-s">Avolon, Ryanair, An Post and a reusable matching engine.</span><span class="cat-n">4 case studies</span></a></li>
+  <li><a class="cat" href="#group-lessons" data-group="group-lessons"><span class="cat-t">Lessons learned</span><span class="cat-s">The parts that did not go to plan, or that I would do differently now.</span><span class="cat-n">3 lessons</span></a></li>
+  <li><a class="cat" href="#group-shipped" data-group="group-shipped"><span class="cat-t">Also shipped</span><span class="cat-s">Smaller pieces of work at Inpute.</span><span class="cat-n">6 pieces of work</span></a></li>
+  <li><a class="cat" href="#group-xp" data-group="group-xp"><span class="cat-t">Experience and education</span><span class="cat-s">Inpute, Amdocs, Xcaliber, my degrees and certifications.</span><span class="cat-n">5 entries</span></a></li>
+</ul>
+</section>
 
-<article class="entry">
+<div class="longform" id="details">
+
+<section class="group" id="group-lab" data-name="AI projects" aria-labelledby="group-lab-h">
+<h2 id="group-lab-h">AI projects</h2>
+<p class="group-intro">From my AI Builder Lab: small projects I build in public, one at a time. Public or synthetic data only, never client documents. Each one gets an eval before I call it done.</p>
+
+<article class="entry" id="lab-00" data-card-kicker="00" data-card-title="Hello AI APIs" data-card-sum="One Python script that calls both the Claude API and the OpenAI API." data-card-tag="shipped">
   <h3><span class="m">00</span> Hello AI APIs <span class="st ship">shipped</span></h3>
   <dl class="kv">
     <dt>what</dt><dd>One Python script that calls both the Claude API and the OpenAI API with the same prompt. API keys live in environment variables, kept out of Git.</dd>
@@ -319,7 +343,7 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
   </dl>
 </article>
 
-<article class="entry">
+<article class="entry" id="lab-01" data-card-kicker="01" data-card-title="Invoice to JSON, with an eval set" data-card-sum="Invoice fields into a fixed JSON schema, scored against hand-checked answers." data-card-tag="next">
   <h3><span class="m">01</span> Invoice to JSON, with an eval set <span class="st next">next</span></h3>
   <dl class="kv">
     <dt>what</dt><dd>Extract header fields and line items from invoices into a fixed JSON schema, then score the output against hand-checked answers.</dd>
@@ -340,10 +364,10 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
       </tbody>
     </table>
   </div>
-  <p class="note">Why targets first: see <a href="#poc">the PoC I lost at 90%</a>.</p>
+  <p class="note">Why targets first: see <a href="#lesson-poc">the PoC I lost at 90%</a>.</p>
 </article>
 
-<article class="entry">
+<article class="entry" id="lab-03" data-card-kicker="03" data-card-title="RAG over insurer coverage policies" data-card-sum="Every answer cites its passage, or the system says &quot;I don't know&quot;." data-card-tag="planned">
   <h3><span class="m">03</span> RAG over insurer coverage policies <span class="st">planned</span></h3>
   <dl class="kv">
     <dt>what</dt><dd>Question answering over public health-insurer coverage policies. Every answer cites the passage it came from, and the system says "I don't know" when the documents do not cover the question.</dd>
@@ -354,11 +378,11 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
 </article>
 </section>
 
-<section aria-labelledby="cases">
-<h2 id="cases">Case studies</h2>
-<p>Client work from my current role. Each one starts with the result, then the problem, what I built, the decision that mattered, and what happened. Client data stays private.</p>
+<section class="group" id="group-cases" data-name="Client case studies" aria-labelledby="group-cases-h">
+<h2 id="group-cases-h">Client case studies</h2>
+<p class="group-intro">Client work from my current role. Each one starts with the result, then the problem, what I built, the decision that mattered, and what happened. Client data stays private.</p>
 
-<article class="case" aria-labelledby="avolon">
+<article class="case" id="case-avolon" aria-labelledby="avolon">
   <p class="client">Avolon, aircraft leasing</p>
   <h3 id="avolon">Pulling 30 fields out of 200-page leases with an LLM</h3>
   <p class="result">30 to 60 minutes per contract became under one minute. About 300 contracts a month, about 90% field accuracy.</p>
@@ -411,7 +435,7 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
   </figure>
 </article>
 
-<article class="case" aria-labelledby="ryanair">
+<article class="case" id="case-ryanair" aria-labelledby="ryanair">
   <p class="client">Ryanair, accounts payable</p>
   <h3 id="ryanair">From a three-supplier pilot to every supplier in two months</h3>
   <p class="result">100,000 invoices and credit notes in the first six months. 55% straight-through. Two more projects since.</p>
@@ -421,13 +445,13 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);font-fa
     <dt>What I built</dt>
     <dd>A pilot on three suppliers first. Then templates where fields kept failing, invoice versus credit-note classification, and machine learning for the long tail, all checked against purchase orders.</dd>
     <dt>The decision</dt>
-    <dd class="decision">Agree the acceptance criteria and template scope in the SOW before building. I had lost an earlier PoC by skipping that step (see <a href="#poc">Lessons</a>).</dd>
+    <dd class="decision">Agree the acceptance criteria and template scope in the SOW before building. I had lost an earlier PoC by skipping that step (see <a href="#lesson-poc">Lessons</a>).</dd>
     <dt>Result</dt>
     <dd>Every supplier was live two months after the pilot. 100K documents in the first six months, 55% with no human touch. Ryanair came back for two more projects.</dd>
   </dl>
 </article>
 
-<article class="case" aria-labelledby="fuzzy">
+<article class="case" id="case-fuzzy" aria-labelledby="fuzzy">
   <p class="client">A logistics client, then an add-on</p>
   <h3 id="fuzzy">A fuzzy-matching engine for a 100K-record catalogue</h3>
   <p class="result">Built for one client, now sold as an add-on to others, Ryanair included.</p>
@@ -462,7 +486,7 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
   <p>On text alone, B looks closer, and B is the wrong bolt. The other fields pull the right answer back to the top.</p>
 </article>
 
-<article class="case" aria-labelledby="anpost">
+<article class="case" id="case-anpost" aria-labelledby="anpost">
   <p class="client">An Post</p>
   <h3 id="anpost">Secure form processing with no stored secrets</h3>
   <p class="result">No keys or passwords stored in the flow. Two more projects since.</p>
@@ -479,14 +503,17 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
 </article>
 </section>
 
-<section aria-labelledby="lessons">
-<h2 id="lessons">Lessons</h2>
-<p>The parts that did not go to plan, or that I would do differently now.</p>
+<section class="group" id="group-lessons" data-name="Lessons learned" aria-labelledby="group-lessons-h">
+<h2 id="group-lessons-h">Lessons learned</h2>
+<p class="group-intro">The parts that did not go to plan, or that I would do differently now.</p>
 
+<article class="lesson" id="lesson-poc" aria-labelledby="poc" data-card-sum="Accuracy went from 70% to 90%, but nobody had agreed what counted as success.">
 <h3 id="poc">The PoC I lost at 90%</h3>
 <p>On my first proof of concept we took field accuracy from 70% to 90%. Nobody had agreed what number counted as success, so 90% meant nothing to the client, and they walked away.</p>
 <p>Since then, acceptance criteria go into the SOW before any build starts. That one line is why the Ryanair pilot had a clear finish and could grow.</p>
+</article>
 
+<article class="lesson" id="lesson-eval76" aria-labelledby="eval76" data-card-sum="76 scenarios across 13 categories, run against six or seven products.">
 <h3 id="eval76">76 scenarios instead of one accuracy test</h3>
 <p>We needed to choose which document platforms to offer. A single accuracy test on a pile of invoices would have missed scale, lookups and layouts that change over time. I wrote 76 scenarios across 13 categories and ran them against six or seven products.</p>
 <div class="tbl">
@@ -500,7 +527,9 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
   </table>
 </div>
 <p>The answer was not one winner. Different documents got different engines.</p>
+</article>
 
+<article class="lesson" id="lesson-v2" aria-labelledby="v2" data-card-sum="Structured outputs, an automated eval set, retries, and AI hosted inside the platform.">
 <h3 id="v2">What I'd change in the lease pipeline, version 2</h3>
 <ul class="plain">
   <li>Use structured outputs instead of prompts that police the answer format.</li>
@@ -508,26 +537,77 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
   <li>Retry calls that hit rate limits.</li>
   <li>Look at AI hosted inside the platform, so contract text never leaves it at all.</li>
 </ul>
+</article>
 </section>
 
-<section aria-labelledby="shipped">
-<h2 id="shipped">Also shipped</h2>
-<p>Smaller pieces of work at Inpute.</p>
-<ul class="shipped">
-  <li><strong>Inpute's ABBYY Vantage practice.</strong>
-    <p>I was the first person at Inpute working on Vantage. I learned it, delivered the first projects, then trained and onboarded colleagues. Now I review junior consultants' builds.</p></li>
-  <li><strong>50+ FlexiCapture templates for financial documents.</strong>
-    <p>The client needed near-perfect accuracy, so ML alone wasn't enough. Dedicated layout templates removed almost all manual review on the documents they covered.</p></li>
-  <li><strong>HSE fund-request workflow on ProcessMaker.</strong>
-    <p>Several people can work on one application, and it routes through multiple approvers with send-back. It's used across several departments.</p></li>
-  <li><strong>Company-wide Wrike rollout, about 40 people.</strong>
-    <p>I found a ConnectWise replacement within budget, worked with the vendor, got trained myself, then migrated the data and onboarded the whole organisation.</p></li>
-  <li><strong>Vantage 2.7 to 3 migration.</strong>
-    <p>Moving the Invoice, Fleet and Quotation processes to Vantage 3, with output to OnBase. When I found data catalogues missing after an earlier cutover, I rebuilt them and reported the bug to ABBYY before the client was affected.</p></li>
-  <li><strong>Ops scripts in Python and PowerShell.</strong>
-    <p>A Python job re-launches documents that are about to expire, then archives them and emails a report. A scheduled PowerShell loader keeps the ABBYY data catalogues in sync from CSV.</p></li>
-</ul>
+<section class="group" id="group-shipped" data-name="Also shipped" aria-labelledby="group-shipped-h">
+<h2 id="group-shipped-h">Also shipped</h2>
+<p class="group-intro">Smaller pieces of work at Inpute.</p>
+
+<article class="ship" id="ship-vantage" aria-labelledby="ship-vantage-h" data-card-sum="I was the first person at Inpute working on Vantage. Now I review junior consultants' builds.">
+  <h3 id="ship-vantage-h">Inpute's ABBYY Vantage practice</h3>
+  <p>I was the first person at Inpute working on Vantage. I learned it, delivered the first projects, then trained and onboarded colleagues. Now I review junior consultants' builds.</p>
+</article>
+<article class="ship" id="ship-templates" aria-labelledby="ship-templates-h" data-card-sum="Dedicated layout templates removed almost all manual review on the documents they covered.">
+  <h3 id="ship-templates-h">50+ FlexiCapture templates for financial documents</h3>
+  <p>The client needed near-perfect accuracy, so ML alone wasn't enough. Dedicated layout templates removed almost all manual review on the documents they covered.</p>
+</article>
+<article class="ship" id="ship-hse" aria-labelledby="ship-hse-h" data-card-sum="Multiple approvers with send-back, used across several departments.">
+  <h3 id="ship-hse-h">HSE fund-request workflow on ProcessMaker</h3>
+  <p>Several people can work on one application, and it routes through multiple approvers with send-back. It's used across several departments.</p>
+</article>
+<article class="ship" id="ship-wrike" aria-labelledby="ship-wrike-h" data-card-sum="A ConnectWise replacement within budget, migrated and onboarded for the whole organisation.">
+  <h3 id="ship-wrike-h">Company-wide Wrike rollout, about 40 people</h3>
+  <p>I found a ConnectWise replacement within budget, worked with the vendor, got trained myself, then migrated the data and onboarded the whole organisation.</p>
+</article>
+<article class="ship" id="ship-migration" aria-labelledby="ship-migration-h" data-card-sum="Invoice, Fleet and Quotation processes moved to Vantage 3, with output to OnBase.">
+  <h3 id="ship-migration-h">Vantage 2.7 to 3 migration</h3>
+  <p>Moving the Invoice, Fleet and Quotation processes to Vantage 3, with output to OnBase. When I found data catalogues missing after an earlier cutover, I rebuilt them and reported the bug to ABBYY before the client was affected.</p>
+</article>
+<article class="ship" id="ship-scripts" aria-labelledby="ship-scripts-h" data-card-sum="A document re-launch job in Python and a scheduled data-catalogue loader in PowerShell.">
+  <h3 id="ship-scripts-h">Ops scripts in Python and PowerShell</h3>
+  <p>A Python job re-launches documents that are about to expire, then archives them and emails a report. A scheduled PowerShell loader keeps the ABBYY data catalogues in sync from CSV.</p>
+</article>
 </section>
+
+<section class="group" id="group-xp" data-name="Experience and education" aria-labelledby="group-xp-h">
+<h2 id="group-xp-h">Experience and education</h2>
+<p class="group-intro">Where I have worked, and what I studied.</p>
+
+<article class="xp" id="xp-inpute" aria-labelledby="xp-inpute-h" data-card-kicker="2024-05 – now" data-card-sum="ABBYY partner, about 40 people. Intelligent document capture end to end.">
+  <span class="when">2024-05 – now</span>
+  <h3 id="xp-inpute-h">Solutions Consultant, Inpute (Dublin)</h3>
+  <p>ABBYY partner, about 40 people. I own intelligent document capture end to end: discovery, demos, PoCs, SOWs, build, UAT and support. ABBYY Vantage and FlexiCapture, Power Platform, Azure.</p>
+</article>
+<article class="xp" id="xp-xcaliber" aria-labelledby="xp-xcaliber-h" data-card-kicker="2019" data-card-sum="Built the support function. SSIS and Tableau.">
+  <span class="when">2019</span>
+  <h3 id="xp-xcaliber-h">Support Lead, Xcaliber Infotech</h3>
+  <p>Built the support function. SSIS and Tableau.</p>
+</article>
+<article class="xp" id="xp-amdocs" aria-labelledby="xp-amdocs-h" data-card-kicker="2016–18, 2019–22" data-card-sum="Billing operations for Telefónica Chile, Peru and Argentina. 99.4% first-run KPI.">
+  <span class="when">2016–18, 2019–22</span>
+  <h3 id="xp-amdocs-h">Amdocs (Pune)</h3>
+  <p>Billing operations for Telefónica Chile, Peru and Argentina. Kept a 99.4% first-run KPI and handled ~300 tickets a month on SLAs. Cut the billing cycle from ~10 to 5 days and reconciliation rejects from ~100K to ~1K. Built a debug-log self-service tool that took lookups from weeks to minutes. Spent 2 months on-site in Chile for a 1.5M-subscriber migration.</p>
+</article>
+<article class="xp" id="edu-degrees" aria-labelledby="edu-degrees-h" data-card-kicker="Education" data-card-sum="MBA, UCD Smurfit, and BE, Computer Engineering.">
+  <h3 id="edu-degrees-h">Degrees</h3>
+  <ul>
+    <li>MBA, UCD Smurfit <span class="m yr">2022–23</span></li>
+    <li>BE, Computer Engineering</li>
+  </ul>
+</article>
+<article class="xp" id="edu-certs" aria-labelledby="edu-certs-h" data-card-kicker="Certs" data-card-sum="ABBYY MVP, CSPO, PRINCE2 and Azure Fundamentals (AZ-900).">
+  <h3 id="edu-certs-h">Certifications</h3>
+  <ul>
+    <li>ABBYY MVP <span class="m yr">2026</span></li>
+    <li>Certified Scrum Product Owner (CSPO)</li>
+    <li>PRINCE2</li>
+    <li>Microsoft Azure Fundamentals (AZ-900)</li>
+  </ul>
+</article>
+</section>
+
+</div>
 
 <section aria-labelledby="log">
 <h2 id="log">Log</h2>
@@ -538,39 +618,6 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
   <li><time datetime="2026">2026</time><span>Named ABBYY MVP.</span></li>
   <li><time datetime="2024-05">2024-05</time><span>Joined Inpute as a Solutions Consultant.</span></li>
   <li><time datetime="2023">2023</time><span>Finished the MBA at UCD Smurfit.</span></li>
-</ul>
-</section>
-
-<section aria-labelledby="experience">
-<h2 id="experience">Experience</h2>
-<ul class="xp">
-  <li>
-    <span class="when">2024-05 – now</span>
-    <h3>Solutions Consultant, Inpute (Dublin)</h3>
-    <p>ABBYY partner, about 40 people. I own intelligent document capture end to end: discovery, demos, PoCs, SOWs, build, UAT and support. ABBYY Vantage and FlexiCapture, Power Platform, Azure.</p>
-  </li>
-  <li>
-    <span class="when">2019</span>
-    <h3>Support Lead, Xcaliber Infotech</h3>
-    <p>Built the support function. SSIS and Tableau.</p>
-  </li>
-  <li>
-    <span class="when">2016–18, 2019–22</span>
-    <h3>Amdocs (Pune)</h3>
-    <p>Billing operations for Telefónica Chile, Peru and Argentina. Kept a 99.4% first-run KPI and handled ~300 tickets a month on SLAs. Cut the billing cycle from ~10 to 5 days and reconciliation rejects from ~100K to ~1K. Built a debug-log self-service tool that took lookups from weeks to minutes. Spent 2 months on-site in Chile for a 1.5M-subscriber migration.</p>
-  </li>
-</ul>
-</section>
-
-<section aria-labelledby="certs">
-<h2 id="certs">Education and certs</h2>
-<ul>
-  <li>MBA, UCD Smurfit <span class="m yr">2022–23</span></li>
-  <li>BE, Computer Engineering</li>
-  <li>ABBYY MVP <span class="m yr">2026</span></li>
-  <li>Certified Scrum Product Owner (CSPO)</li>
-  <li>PRINCE2</li>
-  <li>Microsoft Azure Fundamentals (AZ-900)</li>
 </ul>
 </section>
 
@@ -599,6 +646,15 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
 <footer>Vivek Sharma · Dublin · plain HTML and CSS, no build step</footer>
 </main>
 </div>
+
+<dialog class="viewer" id="viewer">
+  <div class="vbar">
+    <button type="button" class="btn2 vback" hidden></button>
+    <h2 class="vtitle" tabindex="-1"></h2>
+    <button type="button" class="btn2 vclose" aria-label="Close">&times;</button>
+  </div>
+  <div class="vbody"></div>
+</dialog>
 
 <script>
 (function(){
@@ -637,6 +693,156 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre>
     li.addEventListener('click',function(){show(li.dataset.f)});
   });
   box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')show(null)});
+})();
+</script>
+<script>
+/* Browse by category: each category opens in a dialog as a carousel of items;
+   an item opens its full article (moved in from the long-form copy, moved back on close). */
+(function(){
+  var root=document.documentElement, dlg=document.getElementById('viewer');
+  if(!root.classList.contains('js-cats')||!dlg||!dlg.showModal) return;
+  var bar=dlg.querySelector('.vbar'), back=dlg.querySelector('.vback'), title=dlg.querySelector('.vtitle'),
+      closeBtn=dlg.querySelector('.vclose'), body=dlg.querySelector('.vbody');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var groups={}, itemGroup={}, cardFor={};
+  var alias={lab:'group-lab',cases:'group-cases',lessons:'group-lessons',shipped:'group-shipped',experience:'group-xp',certs:'edu-certs',
+             avolon:'case-avolon',ryanair:'case-ryanair',fuzzy:'case-fuzzy',anpost:'case-anpost',poc:'lesson-poc',eval76:'lesson-eval76',v2:'lesson-v2'};
+  var state={group:null,item:null}, holder=null, opener=null;
+
+  document.querySelectorAll('.group').forEach(function(sec){
+    var g={id:sec.id,sec:sec,name:sec.getAttribute('data-name'),intro:sec.querySelector('.group-intro'),items:[]};
+    for(var c=sec.firstElementChild;c;c=c.nextElementSibling) if(c.tagName==='ARTICLE'){g.items.push(c);itemGroup[c.id]=g;}
+    groups[g.id]=g;
+  });
+  document.querySelectorAll('.cat').forEach(function(a){
+    var g=groups[a.getAttribute('data-group')]; if(!g) return;
+    cardFor[g.id]=a; a.setAttribute('aria-haspopup','dialog');
+    a.addEventListener('click',function(e){e.preventDefault();opener=a;showGroup(g);});
+  });
+
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():'';}
+  function cardData(a){
+    var h=a.querySelector('h3');
+    return {
+      kicker:a.getAttribute('data-card-kicker')||txt(a.querySelector('.client')),
+      title:a.getAttribute('data-card-title')||txt(h),
+      sum:a.getAttribute('data-card-sum')||txt(a.querySelector('.result')),
+      tag:a.getAttribute('data-card-tag')
+    };
+  }
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function setHash(id){
+    var url=id?'#'+id:location.pathname+location.search;
+    if(location.hash!==(id?'#'+id:'')) history.replaceState(null,'',url);
+  }
+  function putBack(){
+    if(holder&&state.item){holder.parentNode.replaceChild(state.item,holder);}
+    holder=null;
+  }
+  function ensureOpen(g){
+    if(dlg.open) return;
+    if(!opener) opener=cardFor[g.id]||null;
+    dlg.showModal(); root.classList.add('dlg-open');
+  }
+
+  function showGroup(g,focusId){
+    putBack(); state={group:g,item:null};
+    body.textContent='';
+    back.hidden=true; title.hidden=false; title.textContent=g.name;
+    dlg.setAttribute('aria-label',g.name);
+    if(g.intro) body.appendChild(el('p','vintro',txt(g.intro)));
+    var car=el('div','car'), track=el('ul','track');
+    track.setAttribute('aria-label',g.name+', '+g.items.length+' items');
+    var focusBtn=null;
+    g.items.forEach(function(a){
+      var d=cardData(a), li=el('li'), b=el('button','icard');
+      b.type='button';
+      if(d.kicker) b.appendChild(el('span','k',d.kicker));
+      b.appendChild(el('span','t',d.title));
+      if(d.tag){var s=el('span','st'+(d.tag==='shipped'?' ship':d.tag==='next'?' next':''),d.tag);b.appendChild(s);}
+      if(d.sum) b.appendChild(el('span','s',d.sum));
+      b.appendChild(el('span','go','Read more'));
+      b.setAttribute('aria-label',d.title+'. '+(d.tag?d.tag+'. ':'')+d.sum);
+      b.addEventListener('click',function(){showItem(a);});
+      li.appendChild(b); track.appendChild(li);
+      if(a.id===focusId) focusBtn=b;
+    });
+    var nav=el('div','carnav'), pos=el('span','pos'),
+        prev=el('button','btn2','←'), next=el('button','btn2','→');
+    prev.type=next.type='button';
+    prev.setAttribute('aria-label','Previous items'); next.setAttribute('aria-label','Next items');
+    pos.setAttribute('aria-hidden','true');
+    nav.appendChild(pos); nav.appendChild(prev); nav.appendChild(next);
+    car.appendChild(track); car.appendChild(nav); body.appendChild(car);
+    function step(){var li=track.firstElementChild;return li?li.getBoundingClientRect().width+12:track.clientWidth;}
+    function update(){
+      var max=track.scrollWidth-track.clientWidth, x=track.scrollLeft, s=step();
+      var per=Math.max(1,Math.round((track.clientWidth+12)/s)), first=Math.min(g.items.length,Math.round(x/s)+1);
+      var last=Math.min(g.items.length,first+per-1);
+      pos.textContent=(first===last?first:first+'–'+last)+' of '+g.items.length;
+      prev.setAttribute('aria-disabled',x<=2?'true':'false');
+      next.setAttribute('aria-disabled',x>=max-2?'true':'false');
+      nav.hidden=max<=2;
+    }
+    function go(dir){
+      if((dir<0?prev:next).getAttribute('aria-disabled')==='true') return;
+      track.scrollBy({left:dir*step(),behavior:reduce.matches?'auto':'smooth'});
+    }
+    prev.addEventListener('click',function(){go(-1);});
+    next.addEventListener('click',function(){go(1);});
+    track.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    ensureOpen(g);
+    dlg.scrollTop=0;
+    if(focusBtn){
+      track.scrollLeft=focusBtn.parentNode.offsetLeft-track.offsetLeft-3;
+      focusBtn.focus({preventScroll:true});
+    } else title.focus();
+    update();
+    setHash(g.id);
+  }
+
+  function showItem(a){
+    var g=itemGroup[a.id]; if(!g) return;
+    putBack(); state={group:g,item:a};
+    holder=document.createComment(a.id);
+    a.parentNode.replaceChild(holder,a);
+    body.textContent=''; body.appendChild(a);
+    title.hidden=true; title.textContent='';
+    back.hidden=false; back.textContent='← Back to '+g.name;
+    dlg.setAttribute('aria-label',cardData(a).title);
+    ensureOpen(g);
+    dlg.scrollTop=0;
+    var h=a.querySelector('h3'); if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
+    setHash(a.id);
+  }
+
+  back.addEventListener('click',function(){
+    if(state.item) showGroup(state.group,state.item.id);
+  });
+  closeBtn.addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){
+    if(e.target!==dlg) return;
+    var r=dlg.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dlg.close();
+  });
+  dlg.addEventListener('close',function(){
+    putBack(); state={group:null,item:null};
+    body.textContent=''; root.classList.remove('dlg-open');
+    var h=decodeURIComponent(location.hash.slice(1));
+    if(groups[h]||itemGroup[h]) setHash('');
+    var o=opener; opener=null;
+    if(o) o.focus();
+  });
+
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1)); h=alias[h]||h;
+    if(groups[h]){ if(state.group!==groups[h]||state.item) showGroup(groups[h]); }
+    else if(itemGroup[h]){ if(!state.item||state.item.id!==h) showItem(document.getElementById(h)); }
+    else if(dlg.open){ opener=null; dlg.close(); }
+  }
+  window.addEventListener('hashchange',route);
+  route();
 })();
 </script>
 </body>

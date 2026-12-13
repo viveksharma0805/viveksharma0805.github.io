@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivek Sharma — AI Document Automation · Solutions & Product</title>
+<meta name="description" content="Vivek Sharma, a Dublin-based Solutions Consultant, owns an intelligent document capture product line, taking it from discovery and demos to architecture, delivery and resellable add-ons, with ABBYY, OpenAI, Power Platform and Azure.">
+<meta property="og:title" content="Vivek Sharma — Paperwork in. Working software out.">
+<meta property="og:description" content="AI document automation · 10+ enterprise clients · €300K+ revenue · Dublin, Ireland">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F0E13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D7FF3F'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%230F0E13'%3EVS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F0E13; --ink2:#17161D; --ink3:#211F29; --line:#2E2C38;
+  --paper:#F3EEE4; --paper2:#E8E0D1; --pline:#D6CCBA;
+  --fg:#EEEBE4; --mute:#A09CAB; --pfg:#17161C; --pmute:#5E5A68;
+  --lime:#D7FF3F; --coral:#FF6A3D; --violet:#9583FF; --sky:#56D8EA;
+  --f-d:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-s:'Instrument Serif',Georgia,serif;
+  --f-m:'JetBrains Mono',ui-monospace,monospace;
+  --wrap:1200px; --gut:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--ink);color:var(--fg);font-family:var(--f-d);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lime);color:var(--ink)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--f-m);font-size:12px;letter-spacing:.04em}
+em.s{font-family:var(--f-s);font-style:italic;font-weight:400;letter-spacing:-.01em}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-ghost{border-color:var(--line);color:var(--fg);background:transparent}
+.btn-ghost:hover{border-color:var(--fg)}
+.btn svg{width:16px;height:16px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(15,14,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-family:var(--f-m);font-size:13px;font-weight:600;transition:transform .4s}
+.logo:hover .logo-mark{transform:rotate(-12deg)}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--mute)}
+.nav-links a{position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--lime);transition:right .25s}
+.nav-links a:hover::after{right:0}
+.nav-right{display:flex;align-items:center;gap:14px}
+.status{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(215,255,63,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(215,255,63,0)}100%{box-shadow:0 0 0 0 rgba(215,255,63,0)}}
+.nav .btn{padding:10px 18px;font-size:14px}
+.menu-btn{display:none;background:none;border:1.5px solid var(--line);color:var(--fg);width:42px;height:42px;border-radius:50%;cursor:pointer}
+@media (max-width:900px){
+  .nav-links,.status{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--ink2);padding:24px var(--gut);gap:18px;font-size:18px;border-bottom:1px solid var(--line)}
+}
+@media (max-width:480px){.nav .btn-lime{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:150px 0 110px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:780px;height:780px;right:-260px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(149,131,255,.22),transparent 65%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:600px;height:600px;left:-280px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(215,255,63,.10),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--mute);margin-bottom:28px}
+.eyebrow b{color:var(--lime);font-weight:500}
+h1{font-size:clamp(46px,7vw,98px);line-height:.94;letter-spacing:-.045em;font-weight:700}
+h1 em.s{color:var(--lime);font-size:1.06em}
+.hero-sub{margin:30px 0 38px;max-width:540px;color:var(--mute);font-size:19px}
+.hero-sub strong{color:var(--fg);font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.creds span{border:1px solid var(--line);border-radius:6px;padding:6px 10px;color:var(--mute)}
+.creds span b{color:var(--fg);font-weight:500}
+
+/* document demo */
+.demo{position:relative;padding:0 0 310px 30px}
+.doc{position:relative;background:var(--paper);color:#2a2733;border-radius:6px;padding:0 0 26px;transform:rotate(1.5deg);box-shadow:0 40px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);overflow:hidden}
+.doc-head{display:flex;justify-content:space-between;padding:12px 18px;background:var(--paper2);color:#6d6878;font-size:10.5px;border-bottom:1px solid var(--pline)}
+.doc-body{padding:22px 26px 0;font-family:var(--f-s);font-size:17px;line-height:2.15}
+.doc-body h4{font-family:var(--f-d);font-weight:700;font-size:13px;letter-spacing:.18em;margin-bottom:6px;color:var(--pfg)}
+.doc-body p{margin-bottom:6px}
+.bars{display:flex;flex-direction:column;gap:9px;margin:10px 0 14px}
+.bars span{height:7px;border-radius:4px;background:#d9d0bf;display:block}
+.bars span:nth-child(2){width:88%}.bars span:nth-child(3){width:62%}
+mark.f{position:relative;background:transparent;color:inherit;border-radius:3px;padding:1px 2px;transition:background .35s,box-shadow .35s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.f::before{content:attr(data-label);position:absolute;left:-1px;top:-15px;font-family:var(--f-m);font-size:8.5px;line-height:1;letter-spacing:.08em;padding:3px 5px;border-radius:3px 3px 3px 0;background:var(--c);color:var(--ink);white-space:nowrap;opacity:0;transform:translateY(4px);transition:.3s}
+mark.f.hit{background:color-mix(in srgb,var(--c) 38%,transparent);box-shadow:inset 0 0 0 1.5px var(--c)}
+mark.f.hit::before{opacity:1;transform:none}
+mark.f{--c:var(--lime)} mark.f[data-local]{--c:var(--violet)} mark.f[data-low]{--c:var(--coral)}
+.scan{position:absolute;left:0;right:0;top:0;height:70px;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,transparent,rgba(149,131,255,.18) 80%,rgba(149,131,255,.9) 100%);border-bottom:2px solid var(--violet)}
+.doc.scanning .scan{animation:scan 4.2s linear forwards}
+@keyframes scan{0%{top:-70px;opacity:1}95%{opacity:1}100%{top:100%;opacity:0}}
+.json{position:absolute;left:-10px;bottom:0;width:min(390px,94%);background:var(--ink2);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -15px rgba(0,0,0,.7);transform:rotate(-2deg);overflow:hidden}
+.json-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:11px}
+.json-head .dots{display:flex;gap:5px}.json-head .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.json-head .dots i:first-child{background:var(--coral)}.json-head .dots i:nth-child(2){background:var(--lime)}.json-head .dots i:nth-child(3){background:var(--sky)}
+#jsonOut{font-family:var(--f-m);font-size:11.5px;line-height:1.75;padding:12px 14px;min-height:178px;color:var(--mute)}
+#jsonOut .row{display:flex;justify-content:space-between;gap:10px;animation:rowin .3s ease-out}
+@keyframes rowin{from{opacity:0;transform:translateX(-6px)}}
+#jsonOut .k{color:var(--sky)} #jsonOut .v{color:var(--lime)} #jsonOut .cf{color:#6f6b7a;white-space:nowrap}
+#jsonOut .local .v{color:var(--violet)}
+#jsonOut .low .v,#jsonOut .low .cf{color:var(--coral)}
+.json-legend{display:flex;flex-wrap:wrap;gap:12px;padding:0 14px 10px;font-size:10px;color:var(--mute)}
+.json-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.json-foot{display:flex;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--mute)}
+.json-foot b{color:var(--lime);font-weight:500}
+.json-foot s{opacity:.6}
+@media (max-width:960px){
+  .hero{padding:120px 0 80px}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .demo{padding:0}
+  .json{position:relative;left:auto;bottom:auto;width:100%;margin-top:-30px;transform:rotate(-1deg)}
+}
+@media (max-width:480px){.doc-body{font-size:15px;padding:20px 18px 0}}
+
+/* ---------- marquee band ---------- */
+.band{background:var(--lime);color:var(--ink);transform:rotate(-1.6deg);margin:0 -20px;padding:18px 0;overflow:hidden;position:relative;z-index:2}
+.band-track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.band-track span{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.02em;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.band-track span::after{content:"✳";font-size:.7em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:130px 0}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:30px;margin-bottom:70px;align-items:start}
+.sec-head .mono{padding-top:14px;color:var(--mute)}
+h2{font-size:clamp(36px,5.2vw,72px);line-height:1;letter-spacing:-.04em;font-weight:700;max-width:900px}
+h2 em.s{font-size:1.06em}
+.sec-lede{margin-top:22px;max-width:620px;font-size:18px;color:var(--mute)}
+.paper{background:var(--paper);color:var(--pfg)}
+.paper .sec-head .mono,.paper .sec-lede{color:var(--pmute)}
+@media (max-width:760px){.sec{padding:90px 0}.sec-head{grid-template-columns:1fr;gap:14px;margin-bottom:48px}.sec-head .mono{padding-top:0}}
+
+/* ---------- impact ---------- */
+.impact{padding:150px 0 130px}
+.impact h2 em.s{color:var(--lime)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(220px,auto);gap:14px}
+.tile{border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:translateY(-6px) rotate(-.5deg)}
+.tile .num{font-size:clamp(56px,6.5vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.tile .lbl{font-weight:600;font-size:18px;letter-spacing:-.01em}
+.tile .ctx{font-size:14px;opacity:.72;margin-top:4px}
+.tile .tag{position:absolute;top:22px;right:22px}
+.t-lime{background:var(--lime);color:var(--ink);grid-column:span 2;grid-row:span 2;justify-content:flex-end}
+.t-lime .num{font-size:clamp(90px,13vw,200px)}
+.t-coral{background:var(--coral);color:var(--ink);grid-column:span 2}
+.t-violet{background:var(--violet);color:var(--ink)}
+.t-sky{background:var(--sky);color:var(--ink)}
+.t-dark{background:var(--ink3);border:1px solid var(--line)}
+.t-dark .num{color:var(--fg)}
+.t-dark .tag{color:var(--mute)}
+.wide{grid-column:span 2}
+.t-lime .time{display:flex;align-items:center;gap:14px;font-family:var(--f-m);font-size:15px;margin-top:10px}
+.t-lime .time i{flex:1;height:2px;background:var(--ink);max-width:80px;position:relative}
+.t-lime .time i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+@media (max-width:960px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.t-lime,.t-coral,.wide{grid-column:auto;grid-row:auto}}
+
+/* ---------- case studies ---------- */
+.cases{display:flex;flex-direction:column;gap:22px}
+.case{--c:var(--lime);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#FBF8F2;border:1px solid var(--pline);border-radius:26px;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.case:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(23,22,28,.35)}
+.case-l{background:var(--ink);color:var(--fg);padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.case-l::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--c);opacity:.14;right:-90px;bottom:-110px;filter:blur(10px);transition:opacity .4s,transform .6s}
+.case:hover .case-l::after{opacity:.3;transform:scale(1.25)}
+.case-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mute)}
+.case-idx{font-family:var(--f-m);color:var(--c);font-size:13px}
+.case h3{font-size:clamp(26px,2.6vw,36px);line-height:1.05;letter-spacing:-.03em;font-weight:700;margin-top:18px}
+.case-metric{position:relative;z-index:1}
+.case-metric .big{font-size:clamp(44px,5vw,68px);font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--c)}
+.case-metric .mono{color:var(--mute);display:block;margin-top:8px}
+.case-r{padding:40px;display:flex;flex-direction:column;gap:20px}
+.cs-row{display:grid;grid-template-columns:100px 1fr;gap:18px}
+.cs-row .mono{color:var(--pmute);padding-top:3px;text-transform:uppercase}
+.cs-row p{color:#3a3743;font-size:16.5px}
+.cs-row.call{background:var(--ink);border-radius:16px;padding:18px 20px}
+.cs-row.call .mono{color:var(--c)}
+.cs-row.call p{color:var(--fg)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:20px;border-top:1px dashed var(--pline)}
+.flow span{font-family:var(--f-m);font-size:11.5px;padding:7px 11px;border-radius:999px;background:var(--paper2);color:var(--pfg);white-space:nowrap}
+.flow span.hl{background:var(--ink);color:var(--c)}
+.flow i{font-style:normal;color:var(--pmute);font-size:12px}
+.case.c-violet{--c:var(--violet)}.case.c-sky{--c:var(--sky)}.case.c-coral{--c:var(--coral)}
+@media (max-width:900px){.case{grid-template-columns:1fr}.case-l,.case-r{padding:30px}}
+@media (max-width:520px){.cs-row{grid-template-columns:1fr;gap:4px}.case-l,.case-r{padding:24px}}
+
+.also{margin-top:70px}
+.also-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px;border-bottom:1.5px solid var(--pfg);padding-bottom:14px}
+.also-head h4{font-size:22px;letter-spacing:-.02em}
+.also-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{border:1px solid var(--pline);border-radius:18px;padding:24px;background:#FBF8F2;display:flex;flex-direction:column;gap:12px;transition:background .3s,color .3s,border-color .3s}
+.mini:hover{background:var(--ink);color:var(--fg);border-color:var(--ink)}
+.mini .k{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.mini h5{font-size:17px;font-weight:600;line-height:1.3}
+.mini p{font-size:14.5px;opacity:.72;line-height:1.55}
+.mini .mono{margin-top:auto;opacity:.6;font-size:11px}
+@media (max-width:960px){.also-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.also-grid{grid-template-columns:1fr}}
+
+/* ---------- approach ---------- */
+.approach h2 em.s{color:var(--violet)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:34px 28px 10px 0;border-right:1px solid var(--line);position:relative}
+.step:not(:first-child){padding-left:28px}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--f-m);font-size:12px;color:var(--c,var(--lime));display:flex;align-items:center;gap:10px}
+.step .n::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--lime))}
+.step h3{font-size:26px;letter-spacing:-.03em;margin:46px 0 12px;font-weight:700}
+.step p{color:var(--mute);font-size:15.5px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step:nth-child(3){padding-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.step,.step:not(:first-child){padding-left:0;border-right:0}.step+.step{border-top:1px solid var(--line)}.step h3{margin-top:24px}}
+
+.quote{margin-top:110px;font-family:var(--f-s);font-size:clamp(32px,4.4vw,60px);line-height:1.12;letter-spacing:-.01em;max-width:1000px}
+.quote span{background:linear-gradient(transparent 62%,rgba(149,131,255,.45) 62%)}
+.notes-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:90px 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.notes-head h4{font-size:22px;letter-spacing:-.02em}
+.notes-head .mono{color:var(--mute)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.note{--c:var(--lime);background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s,transform .3s}
+.note:hover{border-color:var(--c);transform:translateY(-4px)}
+.note .mono{color:var(--c)}
+.note h3{font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.note p{color:var(--mute);font-size:15px}
+.note p b{color:var(--fg);font-weight:600}
+@media (max-width:900px){.notes{grid-template-columns:1fr}}
+
+/* ---------- experience ---------- */
+.xp{border-top:1.5px solid var(--pfg)}
+.job{display:grid;grid-template-columns:200px 1fr 1.2fr;gap:30px;padding:40px 0;border-bottom:1px solid var(--pline);transition:padding .3s}
+.job:hover{padding-left:12px}
+.job-when{font-family:var(--f-m);font-size:13px;color:var(--pmute);display:flex;flex-direction:column;gap:4px}
+.job-when .now{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--lime);padding:3px 9px;border-radius:999px;width:max-content;font-size:11px;margin-top:6px}
+.job h3{font-size:28px;letter-spacing:-.03em;line-height:1.08;font-weight:700}
+.job .org{margin-top:10px;font-weight:600;display:flex;align-items:center;gap:8px}
+.job .org i{width:9px;height:9px;border-radius:2px;background:var(--c);flex-shrink:0}
+.job .where{color:var(--pmute);font-size:14px}
+.job ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.job li{position:relative;padding-left:22px;color:#3a3743;font-size:15.5px}
+.job li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--pfg)}
+.job li b{font-weight:700;color:var(--pfg);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--c) 55%,transparent) 60%)}
+.job.edu h3{font-family:var(--f-s);font-weight:400;font-style:italic;font-size:32px;letter-spacing:-.01em}
+@media (max-width:960px){.job{grid-template-columns:1fr 1.4fr}.job-when{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center}.job-when .now{margin:0}}
+@media (max-width:640px){.job{grid-template-columns:1fr;gap:16px}}
+
+/* ---------- stack + credentials ---------- */
+.stack h2 em.s{color:var(--sky)}
+.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sg{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:26px;transition:border-color .3s}
+.sg:hover{border-color:var(--c)}
+.sg h3{font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.sg h3 i{width:12px;height:12px;border-radius:4px;background:var(--c);transform:rotate(45deg);flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--fg);transition:background .2s,color .2s,border-color .2s}
+.chips span:hover{background:var(--c);color:var(--ink);border-color:var(--c)}
+.learning{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;padding:18px 22px;border:1px dashed var(--line);border-radius:18px;color:var(--mute);font-size:15px}
+.learning b{color:var(--lime);font-family:var(--f-m);font-size:12px;font-weight:500;letter-spacing:.04em}
+@media (max-width:960px){.stack-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.stack-grid{grid-template-columns:1fr}}
+
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:100px}
+.stamp{--c:var(--lime);position:relative;aspect-ratio:1;display:grid;place-items:center}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.stamp:hover svg{animation-duration:8s}
+.stamp text{font-family:var(--f-m);font-size:12.5px;fill:var(--c);letter-spacing:.12em}
+.stamp-core{width:56%;aspect-ratio:1;border-radius:50%;background:var(--c);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.stamp:hover .stamp-core{transform:scale(1.08) rotate(-8deg)}
+.stamp-core b{font-size:clamp(18px,2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stamp-core b.sm{font-size:clamp(15px,1.6vw,21px)}
+.stamp-core span{font-family:var(--f-m);font-size:10px;margin-top:5px;opacity:.75}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.stamps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.stamps{grid-template-columns:repeat(2,1fr);gap:10px}}
+
+/* ---------- contact ---------- */
+.contact{background:var(--lime);color:var(--ink);padding:130px 0}
+.contact h2{font-size:clamp(44px,7.5vw,112px);max-width:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;margin-top:70px}
+.direct{display:flex;flex-direction:column;border-top:1.5px solid var(--ink)}
+.direct a,.direct button{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border:0;border-bottom:1.5px solid var(--ink);background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:-.02em;transition:padding .25s;overflow-wrap:anywhere}
+.direct a:hover,.direct button:hover{padding-left:14px}
+.direct .mono{display:block;font-weight:400;opacity:.65;margin-bottom:2px;font-size:11px}
+.direct .arrow{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;flex-shrink:0;transition:transform .3s}
+.direct a:hover .arrow,.direct button:hover .arrow{transform:rotate(-45deg)}
+.direct .arrow svg{width:18px;height:18px}
+.direct .open{padding:24px 0;font-size:15px;opacity:.8}
+.form{background:var(--ink);color:var(--fg);border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-family:var(--f-m);font-size:11px;color:var(--mute);margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase}
+.form input,.form textarea{width:100%;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--fg);font:inherit;font-size:15.5px;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.form input::placeholder,.form textarea::placeholder{color:#5f5b6b}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--lime);box-shadow:0 0 0 4px rgba(215,255,63,.12)}
+.form .row-end{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.form .row-end .mono{color:var(--mute);font-size:11px}
+.form button[disabled]{opacity:.6;pointer-events:none}
+.hp{display:none}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:50px}.contact{padding:90px 0}}
+@media (max-width:520px){.form{grid-template-columns:1fr;padding:24px}}
+
+/* ---------- footer ---------- */
+footer{padding:80px 0 40px;overflow:hidden}
+.wordmark{font-size:clamp(64px,15.5vw,230px);font-weight:800;letter-spacing:-.06em;line-height:.85;color:transparent;-webkit-text-stroke:1.5px var(--line);white-space:nowrap;transition:color .5s,-webkit-text-stroke-color .5s;user-select:none}
+.wordmark:hover{color:var(--lime);-webkit-text-stroke-color:var(--lime)}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);color:var(--mute)}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot a:hover,.foot button:hover{color:var(--lime)}
+.foot button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,120px);background:var(--fg);color:var(--ink);padding:14px 20px;border-radius:999px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0)}
+.toast i{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-style:normal;font-size:12px;flex-shrink:0}
+
+.vswitch{position:fixed;left:14px;bottom:14px;z-index:80;display:flex;align-items:center;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px;font-family:var(--f-m);font-size:11px}
+.vswitch span{padding:5px 8px;color:var(--mute)}
+.vswitch a{padding:5px 10px;border-radius:999px;color:var(--fg)}
+.vswitch a[aria-current]{background:var(--lime);color:var(--ink)}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}.js .rv.d4{transition-delay:.32s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i>✓</i><span id="toastMsg"></span></div>
+<nav class="vswitch" aria-label="Portfolio versions"><span>Versions</span><a href="index.html" aria-current="page">Studio</a><a href="v-ledger.html">Ledger</a><a href="v-os.html">VivekOS</a></nav>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark">VS</span><span>Vivek Sharma</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#impact">Impact</a>
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Toolkit</a>
+    </nav>
+    <div class="nav-right">
+      <span class="status mono"><i></i>Open to roles · Dublin</span>
+      <a href="#contact" class="btn btn-lime">Let's talk</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow mono rv"><b>●</b> Solutions Consultant @ Inpute — AI document automation</div>
+      <h1 class="rv d1">Paperwork in.<br><em class="s">Working software</em><br>out.</h1>
+      <p class="hero-sub rv d2">I'm Vivek. I own Inpute's <strong>intelligent document capture</strong> line, from the first discovery call through demos, architecture and delivery to the add-ons we resell. That's <strong>10+ enterprise clients</strong> and <strong>€300K+</strong> in revenue so far. Before that, I spent years running enterprise billing for Telefónica at Amdocs.</p>
+      <div class="hero-cta rv d3">
+        <a href="#work" class="btn btn-lime">See the work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://linkedin.com/in/viveshar/" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.48 1.48 0 1 0 0 2.95 1.48 1.48 0 0 0 0-2.95Z"/></svg>
+          LinkedIn</a>
+      </div>
+      <div class="creds mono rv d4">
+        <span><b>ABBYY MVP</b> 2026</span><span><b>CSPO®</b></span><span><b>PRINCE2®</b></span><span><b>AZ-900</b></span><span><b>MBA</b> UCD Smurfit</span><span><b>Stamp 4</b></span>
+      </div>
+    </div>
+
+    <!-- live extraction demo -->
+    <div class="demo rv d2" aria-label="Animated demo: an aircraft lease being processed. Names stay on the platform, de-identified clauses go to an LLM, and an ambiguous clause is routed to human review.">
+      <div class="doc" id="doc">
+        <div class="doc-head mono"><span>LEASE_AGREEMENT_0412.pdf</span><span>p. 1 / 186</span></div>
+        <div class="doc-body">
+          <h4>AIRCRAFT OPERATING LEASE</h4>
+          <p>This Agreement is made between <mark class="f" data-local data-k="lessor" data-v="Northwind Aviation DAC" data-src="nlp" data-label="LESSOR · LOCAL">Northwind Aviation DAC</mark> and <mark class="f" data-local data-k="lessee" data-v="Skyline Air Ltd" data-src="nlp" data-label="LESSEE · LOCAL">Skyline Air Ltd</mark> for one <mark class="f" data-k="asset" data-v="A320neo · MSN 8812" data-src="nlp" data-label="ASSET">Airbus A320neo, MSN 8812</mark>.</p>
+          <div class="bars"><span></span><span></span><span></span></div>
+          <p>The Term shall be <mark class="f" data-k="term" data-v="144 months" data-src="llm" data-label="TERM">one hundred and forty-four months</mark> from <mark class="f" data-k="delivery" data-v="15-03-2027" data-src="llm" data-label="DELIVERY">the fifteenth day of March 2027</mark>, Basic Rent of <mark class="f" data-k="rent" data-v="365000" data-src="llm" data-label="RENT">USD 365,000</mark> monthly in advance.</p>
+          <div class="bars"><span></span><span></span></div>
+          <p>On return, engines shall be in <mark class="f" data-low data-k="return" data-v="half-life (ambiguous)" data-src="llm" data-label="RETURN · REVIEW">half-life condition</mark> save as agreed.</p>
+        </div>
+        <div class="scan"></div>
+      </div>
+      <div class="json">
+        <div class="json-head mono"><span class="dots"><i></i><i></i><i></i></span><span>extracted.json</span><span id="timer">00:00</span></div>
+        <div id="jsonOut"></div>
+        <div class="json-legend mono"><span><i style="background:var(--violet)"></i>never sent to LLM</span><span><i style="background:var(--lime)"></i>de-identified clause → LLM</span><span><i style="background:var(--coral)"></i>human review</span></div>
+        <div class="json-foot mono"><span>Manual <s>30–60 min</s></span><span>Now <b>&lt;1 min</b> to verify</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND ============ -->
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    <span>ABBYY Vantage</span><span>OpenAI API</span><span>Power Platform</span><span>Azure Functions</span><span>Document Intelligence</span><span>Human-in-the-Loop</span><span>Discovery → Delivery</span><span>FlexiCapture</span>
+    <span>ABBYY Vantage</span><span>OpenAI API</span><span>Power Platform</span><span>Azure Functions</span><span>Document Intelligence</span><span>Human-in-the-Loop</span><span>Discovery → Delivery</span><span>FlexiCapture</span>
+  </div>
+</div>
+
+<!-- ============ IMPACT ============ -->
+<section class="impact" id="impact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">(01) — Impact</span>
+      <h2 class="rv d1">Numbers I can <em class="s">walk you through.</em></h2>
+    </div>
+    <div class="bento">
+      <div class="tile t-lime rv">
+        <span class="tag mono">Ryanair · accounts payable</span>
+        <div>
+          <div class="num" data-count="100" data-suffix="K">100K</div>
+          <div class="lbl">invoices &amp; credit notes processed in the first 6 months</div>
+          <div class="time"><span>3-vendor pilot</span><i></i><b>every supplier</b> in 2 months</div>
+        </div>
+      </div>
+      <div class="tile t-coral rv d1">
+        <span class="tag mono">Inpute · ~2.5 years</span>
+        <div class="num" data-count="300" data-prefix="€" data-suffix="K+">€300K+</div>
+        <div><div class="lbl">revenue from the capture solutions I've delivered</div><div class="ctx">across 10+ enterprise clients</div></div>
+      </div>
+      <div class="tile t-violet rv d2">
+        <div class="num" data-count="55" data-suffix="%">55%</div>
+        <div><div class="lbl">straight-through</div><div class="ctx">Ryanair documents with no manual review</div></div>
+      </div>
+      <div class="tile t-sky rv d3">
+        <div class="num">&lt;1m</div>
+        <div><div class="lbl">to verify a 200-page lease</div><div class="ctx">down from 30–60 minutes</div></div>
+      </div>
+      <div class="tile t-dark wide rv d1">
+        <span class="tag mono">Telefónica LatAm · Amdocs</span>
+        <div class="num" data-count="99.4" data-dec="1" data-suffix="%">99.4%</div>
+        <div><div class="lbl">first-run billing KPI across Chile, Peru and Argentina</div></div>
+      </div>
+      <div class="tile t-dark wide rv d2">
+        <span class="tag mono">Repeat business</span>
+        <div class="num">2 + 2</div>
+        <div><div class="lbl">Ryanair and An Post each came back for two more projects</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="paper sec" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="mono rv">(02) — Selected work</div>
+      <div>
+        <h2 class="rv d1">Real problems, shipped <em class="s">to production.</em></h2>
+        <p class="sec-lede rv d2">Each one has the problem, what got built, and the decision that made it work.</p>
+      </div>
+    </div>
+
+    <div class="cases">
+      <article class="case rv">
+        <div class="case-l">
+          <div>
+            <div class="case-top"><span class="case-idx">01 / 04</span><span class="mono">Aircraft leasing client</span></div>
+            <h3>LLM extraction from 200-page aircraft leases</h3>
+          </div>
+          <div class="case-metric"><div class="big">&lt;1 min</div><span class="mono">per contract, down from 30–60 · ~300 contracts / month · ~90% field accuracy</span></div>
+        </div>
+        <div class="case-r">
+          <div class="cs-row"><span class="mono">Problem</span><p>Analysts spent 30–60 minutes per lease hunting for about 30 data points, which could sit on page 5 or page 180. Template and ML extraction can't reliably reach terms buried that deep in an unstructured contract.</p></div>
+          <div class="cs-row"><span class="mono">Built</span><p>ABBYY Vantage NLP finds and segments the right clauses. Only those segments go to the OpenAI API, with a strict prompt per field. A reasoning log showed <em>why</em> the model answered as it did, which is how the prompts got tuned. Validation rules send anything doubtful to human review, where one click jumps to the source clause.</p></div>
+          <div class="cs-row call"><span class="mono">The call</span><p>Never send the whole contract. Segments go out de-identified, without the lessor or lessee, so the client's GDPR position holds and token costs stay low.</p></div>
+          <div class="flow"><span>Email intake</span><i>→</i><span>Vantage NLP</span><i>→</i><span class="hl">De-identified clauses</span><i>→</i><span class="hl">OpenAI</span><i>→</i><span>Validation</span><i>→</i><span>Review</span><i>→</i><span>API out</span></div>
+        </div>
+      </article>
+
+      <article class="case c-violet rv">
+        <div class="case-l">
+          <div>
+            <div class="case-top"><span class="case-idx">02 / 04</span><span class="mono">Ryanair</span></div>
+            <h3>Accounts-payable automation, from pilot to every supplier</h3>
+          </div>
+          <div class="case-metric"><div class="big">100K docs</div><span class="mono">in 6 months · 55% straight-through · 2 follow-on projects</span></div>
+        </div>
+        <div class="case-r">
+          <div class="cs-row"><span class="mono">Problem</span><p>Invoices and credit notes from hundreds of suppliers, in hundreds of layouts, all matched against a purchase-order catalogue. In early UAT the users said they were correcting too much by hand.</p></div>
+          <div class="cs-row"><span class="mono">Built</span><p>A pilot on the three highest-volume suppliers. Dedicated templates only for fields that kept failing, invoice vs credit-note classification, and ML that learns from reviewer corrections for the long tail.</p></div>
+          <div class="cs-row call"><span class="mono">The call</span><p>Agree acceptance criteria and template scope in the SOW up front. An earlier PoC was lost for exactly that reason. The pilot vendors ran near 100%, and every supplier was live within two months.</p></div>
+          <div class="flow"><span>Supplier docs</span><i>→</i><span class="hl">Classify</span><i>→</i><span>Templates + ML</span><i>→</i><span class="hl">PO match</span><i>→</i><span>Rules</span><i>→</i><span>Straight-through / review</span></div>
+        </div>
+      </article>
+
+      <article class="case c-sky rv">
+        <div class="case-l">
+          <div>
+            <div class="case-top"><span class="case-idx">03 / 04</span><span class="mono">Logistics client → add-on</span></div>
+            <h3>A fuzzy-matching engine we now sell to others</h3>
+          </div>
+          <div class="case-metric"><div class="big">~100%</div><span class="mono">line-item match wherever the data exists</span></div>
+        </div>
+        <div class="case-r">
+          <div class="cs-row"><span class="mono">Problem</span><p>The platform's built-in catalogue matching is strict AND logic: every field must match exactly. Real invoices rarely do. With a catalogue of 100K+ records, staff were matching lines by hand, sometimes for 30–60 minutes on a single invoice.</p></div>
+          <div class="cs-row"><span class="mono">Built</span><p>A JavaScript engine that scores several invoice fields against catalogue fields with weights (part number high, quantity lower), adds Levenshtein distance on descriptions, and takes the best score above a threshold. If a person could match a line, the engine could too.</p></div>
+          <div class="cs-row call"><span class="mono">The call</span><p>Build it once as a reusable add-on rather than a one-off fix. It started with one logistics client and has since been sold to others, Ryanair included.</p></div>
+          <div class="flow"><span>Invoice line</span><i>→</i><span class="hl">Weighted field scores</span><i>→</i><span>Levenshtein on text</span><i>→</i><span>Threshold</span><i>→</i><span class="hl">Matched PO line</span></div>
+        </div>
+      </article>
+
+      <article class="case c-coral rv">
+        <div class="case-l">
+          <div>
+            <div class="case-top"><span class="case-idx">04 / 04</span><span class="mono">An Post</span></div>
+            <h3>Secure form processing on Power Platform &amp; Azure</h3>
+          </div>
+          <div class="case-metric"><div class="big">0 secrets</div><span class="mono">stored in the flow · 2 follow-on projects</span></div>
+        </div>
+        <div class="case-r">
+          <div class="cs-row"><span class="mono">Problem</span><p>An Post's household-budget form processing needed Power Automate to write files to Azure Blob Storage. The standard connector keeps storage keys inside the connection.</p></div>
+          <div class="cs-row"><span class="mono">Built</span><p>A Node.js Azure Function behind API Management, exposed as a custom connector with managed identity. Document Intelligence does the extraction, and a Power Apps canvas app handles verification. I also migrated the flows into the customer's own tenant.</p></div>
+          <div class="cs-row call"><span class="mono">The call</span><p>Ship in planned releases, prioritised with the client. Their team liked the simple canvas app and the steady release rhythm, and came back for two more form-processing projects.</p></div>
+          <div class="flow"><span>Power Automate</span><i>→</i><span>Custom connector</span><i>→</i><span>APIM</span><i>→</i><span class="hl">Azure Function</span><i>→</i><span class="hl">Managed identity</span><i>→</i><span>Blob</span><i>→</i><span>Doc Intelligence</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="also">
+      <div class="also-head rv"><h4>Also shipped</h4><span class="mono">Smaller, but they mattered</span></div>
+      <div class="also-grid">
+        <div class="mini rv"><div class="k">#1</div><h5>Built Inpute's ABBYY Vantage practice</h5><p>I was the first person at Inpute working on Vantage. I learned it, delivered the first projects, then trained and onboarded colleagues. Now I review junior consultants' builds.</p><span class="mono">Practice building · mentoring</span></div>
+        <div class="mini rv d1"><div class="k">50+</div><h5>FlexiCapture templates for financial documents</h5><p>The client needed near-perfect accuracy, so ML alone wasn't enough. Dedicated layout templates removed almost all manual review on the documents they covered.</p><span class="mono">ABBYY FlexiCapture</span></div>
+        <div class="mini rv d2"><div class="k">HSE</div><h5>Fund-request workflow on ProcessMaker</h5><p>After a manual process and a failed DocuWare attempt, I chose and customised ProcessMaker. Several people can work on one application, it routes through multiple approvers with send-back, and the UI is deliberately simple. It's used across several departments.</p><span class="mono">Workflow · BPM</span></div>
+        <div class="mini rv"><div class="k">~40</div><h5>Company-wide Wrike rollout</h5><p>I found a ConnectWise replacement within budget, worked with the vendor, got trained myself, then migrated the data and onboarded the whole organisation.</p><span class="mono">Tool selection · change management</span></div>
+        <div class="mini rv d1"><div class="k">2.7→3</div><h5>Vantage platform migration</h5><p>I'm moving the Invoice, Fleet and Quotation processes to Vantage 3, with output to OnBase. When I found data catalogues missing after an earlier cutover, I rebuilt them and reported the bug to ABBYY before the client was affected.</p><span class="mono">Migration · ownership</span></div>
+        <div class="mini rv d2"><div class="k">~100K</div><h5>Ops automation scripts</h5><p>A Python job re-launches documents that are about to expire, then archives them and emails a report. A scheduled PowerShell loader keeps the ABBYY data catalogues in sync from CSV.</p><span class="mono">Python · PowerShell · JavaScript</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="sec approach" id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">(03) — Approach</span>
+      <h2 class="rv d1">From first call to <em class="s">the add-on</em> the next client buys.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--c:var(--lime)"><span class="n">01</span><h3>Discover</h3><p>Map the real process: document types, volumes, rules, downstream systems, security limits and pain points. Then agree what success looks like before building anything.</p></div>
+      <div class="step rv d1" style="--c:var(--violet)"><span class="n">02</span><h3>Decide</h3><p>Use the simplest tool that hits the target: rules where they hold, ML where layouts vary, an LLM only where context matters. Highest-value, lowest-effort process goes first.</p></div>
+      <div class="step rv d2" style="--c:var(--sky)"><span class="n">03</span><h3>Demo &amp; build</h3><p>Demo on the client's own documents, estimate honestly, then build templates for the vendors that matter, plus validation rules, human-review steps and secure integrations.</p></div>
+      <div class="step rv d3" style="--c:var(--coral)"><span class="n">04</span><h3>Release &amp; reuse</h3><p>Plan releases with the client, train users through UAT, handle change requests properly, and turn one client's build into an add-on for the next.</p></div>
+    </div>
+
+    <p class="quote rv">The most expensive word in a PoC is "accuracy", <span>unless you agreed what it means first.</span></p>
+
+    <div class="notes-head rv"><h4>Field notes</h4><span class="mono">What went wrong, and what I'd change</span></div>
+    <div class="notes">
+      <div class="note rv" style="--c:var(--coral)"><span class="mono">A PoC I lost</span><h3>70% → 90% accuracy, and still no deal</h3><p>On my first Vantage PoC, for a UK client, we pushed accuracy from 70% to 90%, but nobody had agreed a target, so the client walked away. Now I put <b>acceptance criteria and high-volume vendor templates in the SOW</b>. That's how the Ryanair pilot went to every supplier.</p></div>
+      <div class="note rv d1" style="--c:var(--violet)"><span class="mono">A call I pushed back on</span><h3>No 100-invoice bake-off</h3><p>Leadership wanted to replace ABBYY based on a simple accuracy test. I argued that would miss scale, lookups and layout drift, and built a <b>76-scenario, 13-category evaluation</b> across 6–7 products instead. Result: ABBYY for invoices, Document Intelligence / Hyland for long contracts. It became our method.</p></div>
+      <div class="note rv d2" style="--c:var(--sky)"><span class="mono">What I'd do differently</span><h3>The lease pipeline, version 2</h3><p>I'd use <b>structured outputs</b> instead of format-policing prompts, run an <b>automated eval set</b> on every prompt change, retry rate-limited calls, and look at platform-hosted AI so contracts never leave the platform at all.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="paper sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">(04) — Experience</span>
+      <h2 class="rv d1">From billing ops in Pune to <em class="s">AI automation in Dublin.</em></h2>
+    </div>
+    <div class="xp">
+      <div class="job rv" style="--c:var(--lime)">
+        <div class="job-when"><span>05/2024 — Present</span><span class="now">● Current</span></div>
+        <div><h3>Solutions Consultant, Intelligent Document Capture</h3><div class="org"><i></i>Inpute</div><div class="where">Dublin, Ireland · ABBYY partner</div></div>
+        <ul>
+          <li>Own the capture line <b>end to end</b>: discovery, demos, PoCs, SOWs and acceptance criteria, build, UAT, releases and support. That's <b>10+ enterprise clients</b> and <b>€300K+</b> in revenue.</li>
+          <li>Decide what to build from client needs, then package one-off builds as <b>resellable add-ons</b> (the fuzzy-matching engine, extra templates).</li>
+          <li>Ryanair and An Post each came back for <b>two more projects</b>. Power Platform and Azure work alone brought in €100K+.</li>
+          <li>Ran the <b>76-scenario IDP evaluation</b> that moved Inpute to a multi-engine solution set, and led the company-wide Wrike rollout.</li>
+          <li>Built the Vantage practice from zero. I review junior consultants' work, write RAID logs and status reports, and manage releases in Jira.</li>
+        </ul>
+      </div>
+      <div class="job edu rv" style="--c:var(--violet)">
+        <div class="job-when"><span>09/2022 — 08/2023</span></div>
+        <div><h3>Master of Business Administration</h3><div class="org"><i></i>UCD Michael Smurfit Graduate Business School</div><div class="where">Dublin, Ireland</div></div>
+        <ul><li>A full-time MBA connecting <b>strategy, finance and leadership</b> with technology management. I also hold a B.E. in Computer Engineering.</li></ul>
+      </div>
+      <div class="job rv" style="--c:var(--coral)">
+        <div class="job-when"><span>10/2019 — 08/2022</span><span>09/2016 — 04/2018</span></div>
+        <div><h3>Project Manager, Billing Operations &amp; Automation</h3><div class="org"><i></i>Amdocs</div><div class="where">Pune, India · two tenures · also software support engineer</div></div>
+        <ul>
+          <li>Ran billing cycles for <b>Telefónica Chile, Peru and Argentina</b>: prepaid, postpaid and Turbo Charging, millions of subscribers per cycle, at a <b>99.4% first-run KPI</b>.</li>
+          <li>Handled about 300 tickets a month on penalty-backed SLAs, rarely breached, working with billing, CRM/OMS, DBA and infra teams.</li>
+          <li><b>Halved billing cycle time</b> (about 10 days → 5). Brought 20–30 regularly failing jobs (out of 240) to near zero, and cut reconciliation rejects from about 100K to about 1K with recurring SQL.</li>
+          <li>Built a self-service, approval-gated <b>debug-log tool</b> that cut the wait before analysis could start from <b>weeks to minutes</b>.</li>
+          <li>Spent two months on-site in Chile for a <b>1.5M-subscriber migration</b>.</li>
+        </ul>
+      </div>
+      <div class="job rv" style="--c:var(--sky)">
+        <div class="job-when"><span>04/2019 — 10/2019</span></div>
+        <div><h3>Support Lead</h3><div class="org"><i></i>Xcaliber Infotech</div><div class="where">Pune, India</div></div>
+        <ul>
+          <li>Built the <b>support function from scratch</b>: hiring, mentoring and training the team.</li>
+          <li>Ran SSIS deployments and job scheduling, and built <b>Tableau dashboards</b> to track team performance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="sec stack" id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">(05) — Toolkit</span>
+      <h2 class="rv d1">Fluent in the business <em class="s">and</em> the tech.</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="sg rv" style="--c:var(--lime)"><h3><i></i>Product &amp; delivery</h3><div class="chips"><span>Discovery workshops</span><span>Requirements &amp; acceptance criteria</span><span>SOWs &amp; estimates</span><span>Release planning</span><span>RAID logs</span><span>UAT &amp; training</span><span>Jira</span><span>CSPO®</span><span>PRINCE2®</span></div></div>
+      <div class="sg rv d1" style="--c:var(--violet)"><h3><i></i>AI &amp; document IDP</h3><div class="chips"><span>ABBYY Vantage</span><span>FlexiCapture</span><span>ABBYY NLP</span><span>OpenAI API</span><span>Prompt design &amp; guardrails</span><span>Document Intelligence</span><span>Hyland IDP</span><span>Human-in-the-loop</span></div></div>
+      <div class="sg rv d2" style="--c:var(--sky)"><h3><i></i>Cloud &amp; integration</h3><div class="chips"><span>Azure Functions (Node.js)</span><span>API Management</span><span>Managed identity</span><span>Blob Storage</span><span>REST APIs</span><span>Azurite</span><span>OnBase output</span></div></div>
+      <div class="sg rv d3" style="--c:var(--coral)"><h3><i></i>Low-code &amp; data</h3><div class="chips"><span>Power Apps (Canvas)</span><span>Power Automate</span><span>Dataverse</span><span>ProcessMaker</span><span>SQL</span><span>Python</span><span>PowerShell</span><span>JavaScript</span></div></div>
+    </div>
+    <div class="learning rv"><b>NOW BUILDING →</b><span>Hands-on with agents, RAG, structured outputs and evals, using Claude Code.</span></div>
+
+    <div class="stamps">
+      <div class="stamp rv" style="--c:var(--lime)">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path id="c1" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none"/><text><textPath href="#c1" textLength="500" lengthAdjust="spacing">ABBYY MOST VALUABLE PROFESSIONAL · 2026 · </textPath></text></svg>
+        <div class="stamp-core"><b>MVP</b><span>ABBYY 2026</span></div>
+      </div>
+      <div class="stamp rv d1" style="--c:var(--violet)">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path id="c2" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none"/><text><textPath href="#c2" textLength="500" lengthAdjust="spacing">CERTIFIED SCRUM PRODUCT OWNER · </textPath></text></svg>
+        <div class="stamp-core"><b>CSPO®</b><span>Scrum Alliance</span></div>
+      </div>
+      <div class="stamp rv d2" style="--c:var(--sky)">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path id="c3" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none"/><text><textPath href="#c3" textLength="500" lengthAdjust="spacing">PROJECT GOVERNANCE · PRACTITIONER · </textPath></text></svg>
+        <div class="stamp-core"><b class="sm">PRINCE2®</b><span>Practitioner</span></div>
+      </div>
+      <div class="stamp rv d3" style="--c:var(--coral)">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path id="c4" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none"/><text><textPath href="#c4" textLength="500" lengthAdjust="spacing">MICROSOFT AZURE FUNDAMENTALS · </textPath></text></svg>
+        <div class="stamp-core"><b>AZ-900</b><span>Microsoft</span></div>
+      </div>
+      <div class="stamp rv d4" style="--c:var(--fg)">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path id="c5" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none"/><text><textPath href="#c5" textLength="500" lengthAdjust="spacing">UCD MICHAEL SMURFIT BUSINESS SCHOOL · </textPath></text></svg>
+        <div class="stamp-core"><b>MBA</b><span>UCD Smurfit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="mono rv">(06) — Contact</span>
+    <h2 class="rv d1" style="margin-top:20px">Drowning in paperwork?<br><em class="s">Let's talk.</em></h2>
+    <div class="contact-grid">
+      <div class="direct rv">
+        <button type="button" onclick="copyEmail()"><span><span class="mono">Email · click to copy</span>viveksharma0805@gmail.com</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></button>
+        <a href="https://linkedin.com/in/viveshar/" target="_blank" rel="noopener"><span><span class="mono">LinkedIn</span>in/viveshar</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=viveksharma0805@gmail.com" target="_blank" rel="noopener"><span><span class="mono">Gmail</span>Compose a message</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <div class="open">Dublin, Ireland · Stamp 4, no sponsorship needed. Open to product management, solutions engineering and pre-sales roles.</div>
+      </div>
+
+      <form id="contactForm" class="form rv d1" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="6017e827-6a5e-4dd6-bff7-6a74e5fe2aac">
+        <input type="hidden" name="from_name" value="Portfolio — viveksharma">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <div><label for="f-name">Name *</label><input id="f-name" type="text" name="name" required placeholder="Sarah Jenkins"></div>
+        <div><label for="f-email">Email *</label><input id="f-email" type="email" name="email" required placeholder="sarah@company.com"></div>
+        <div class="full"><label for="f-subject">Role / Subject</label><input id="f-subject" type="text" name="subject" placeholder="Solutions Engineer — AI"></div>
+        <div class="full"><label for="f-msg">Message or job description</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell me about the role, or paste the JD here…"></textarea></div>
+        <div class="row-end">
+          <span class="mono">Goes straight to my inbox</span>
+          <button type="submit" class="btn btn-lime" id="submitBtn">Send message
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="wordmark" aria-hidden="true">Vivek Sharma</div>
+    <div class="foot mono">
+      <span>© 2026 Vivek Sharma · Dublin, Ireland</span>
+      <nav>
+        <a href="https://linkedin.com/in/viveshar/" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" onclick="copyEmail()">Copy email</button>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav */
+  const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  /* reveal + counters */
+  const animateCount = el => {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+    const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    if (reduced) return;
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => {
+      const p = Math.max(0, Math.min((t - t0) / dur, 1)), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = pre + (end * e).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(animateCount);
+    io.unobserve(en.target);
+  }), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* hero extraction demo */
+  const doc = document.getElementById('doc'), out = document.getElementById('jsonOut'), timer = document.getElementById('timer');
+  const fields = [...doc.querySelectorAll('mark.f')];
+  const SCAN = 4200;
+  const row = f => {
+    const cls = f.hasAttribute('data-low') ? ' low' : f.hasAttribute('data-local') ? ' local' : '';
+    const r = document.createElement('div');
+    r.className = 'row' + cls;
+    r.innerHTML = `<span><span class="k">"${f.dataset.k}"</span>: <span class="v">"${f.dataset.v}"</span></span><span class="cf">${f.hasAttribute('data-low') ? '⚑ review' : f.dataset.src}</span>`;
+    out.appendChild(r);
+  };
+  const finalState = () => { fields.forEach(f => { f.classList.add('hit'); row(f); }); timer.textContent = '00:42'; };
+  const run = () => {
+    out.innerHTML = ''; fields.forEach(f => f.classList.remove('hit'));
+    doc.classList.remove('scanning'); void doc.offsetWidth; doc.classList.add('scanning');
+    const h = doc.offsetHeight, t0 = performance.now();
+    fields.forEach(f => setTimeout(() => { f.classList.add('hit'); row(f); }, (f.offsetTop + 40) / h * SCAN));
+    const tick = t => {
+      const p = Math.max(0, Math.min((t - t0) / SCAN, 1));
+      timer.textContent = '00:' + String(Math.round(p * 42)).padStart(2, '0');
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    setTimeout(run, SCAN + 4200);
+  };
+  if (reduced) finalState(); else setTimeout(run, 900);
+
+  /* toast + email */
+  const toast = document.getElementById('toast'), toastMsg = document.getElementById('toastMsg');
+  let tt;
+  window.showToast = msg => {
+    toastMsg.textContent = msg; toast.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 3600);
+  };
+  window.copyEmail = () => {
+    const email = 'viveksharma0805@gmail.com';
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = email; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove();
+      showToast('Email copied: ' + email);
+    };
+    if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(email).then(() => showToast('Email copied: ' + email), fallback);
+    else fallback();
+  };
+
+  /* form (AJAX, stays on page) */
+  const form = document.getElementById('contactForm'), btn = document.getElementById('submitBtn');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const label = btn.firstChild.textContent;
+    btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+    try {
+      const res = await fetch(form.action, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+      const data = await res.json();
+      if (data.success) { form.reset(); showToast("Message sent. I'll get back to you soon."); }
+      else showToast('Could not send. Please email me directly.');
+    } catch (err) {
+      showToast('Network error. Please email me directly.');
+    } finally {
+      btn.disabled = false; btn.firstChild.textContent = label;
+    }
+  });
+})();
+</script>
+</body>
+</html>

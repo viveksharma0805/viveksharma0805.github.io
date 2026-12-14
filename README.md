@@ -2,15 +2,17 @@
 
 Source for my portfolio site: **https://viveksharma0805.github.io**
 
-I design and ship AI systems that read documents (LLM extraction, invoice automation, secure Azure integrations), and I'm building in public with Claude and OpenAI: RAG, agents and evals.
+Senior AI Consultant at Optum, working on generative AI for healthcare: RAG, LLM extraction and evals. Before that I built document AI in production at Inpute (ABBYY, Azure, Power Platform, OpenAI).
 
 ## What's on the site
 
-- **Impact**: outcome numbers from real projects (Ryanair, Avolon, Amdocs).
-- **Selected work**: four case studies, each with the problem, what was built and the key decision.
-- **AI Builder Lab**: my hands-on AI projects, one per learning phase, each with code and an eval table.
+- **Intro**: who I am, plus a short at-a-glance panel.
+- **Lease to JSON demo**: hover or tap an extracted field to see the clause it came from (made-up parties).
+- **Selected client work**: four cases (Avolon, Ryanair, fuzzy matching, An Post). Each row opens into problem, what I built, the decision and the result.
+- **AI Builder Lab**: my hands-on AI projects, each with an eval.
   - [hello-ai-apis](https://github.com/viveksharma0805/hello-ai-apis): Claude and OpenAI from one Python script.
-- **Approach, experience, toolkit, contact.**
+- **How I work, lessons, also shipped, career path, now, contact.**
+- Dark by default, with a light mode switch.
 
 ## How it's built
 

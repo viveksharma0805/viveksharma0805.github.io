@@ -496,12 +496,12 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre></figure>
       <div class="stack">Python · Anthropic SDK · OpenAI SDK</div>
     </article>
     <article class="card">
-      <div class="top"><span>01</span><span class="st now">Building now</span></div>
-      <h3>Invoice to JSON, with an eval set</h3>
-      <p>Invoice fields into a fixed JSON schema, scored against hand-checked answers, comparing small and large Claude and OpenAI models on accuracy, cost and speed.</p>
-      <div class="progress" aria-label="Test set ready, extractor in progress"><i style="--p:30%"></i></div>
-      <p style="font-size:14px">18 synthetic invoices and ground truth ready. Extractor next.</p>
-      <div class="stack">Python · Claude / OpenAI APIs · JSON Schema</div>
+      <div class="top"><span>01</span><span class="st ship">Shipped</span></div>
+      <h3>Invoice to JSON, with an eval and a safety net</h3>
+      <p>PDF invoice in, validated JSON out. Four Claude and OpenAI models tested on 28 synthetic invoices, including a phone photo, a credit note and a decoy "balance due". Business rules decide what goes straight through and what goes to a person.</p>
+      <p style="font-size:14px"><b>Pick:</b> Claude Haiku 5.5. 28/28 correct, 0 silent errors, about $0.0005 per invoice. The large models cost about 40x more for no extra accuracy.</p>
+      <a href="https://github.com/viveksharma0805/invoice-extractor">View the repo and write-up</a>
+      <div class="stack">Python · Claude / OpenAI APIs · Pydantic · Streamlit</div>
     </article>
     <article class="card">
       <div class="top"><span>03</span><span class="st">Planned</span></div>
@@ -512,13 +512,13 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre></figure>
   </div>
   <div class="evalplan tbl">
     <table>
-      <caption>How lab 01 will be scored. Targets get written down before the first run.</caption>
-      <thead><tr><th scope="col">Metric</th><th scope="col">Target</th><th scope="col">Result</th></tr></thead>
+      <caption>Lab 01 results: 28 synthetic invoices (18 clean, 10 hard), December 2026. "Wrong but passed" means an error the rules didn't catch.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Fully correct</th><th scope="col">Wrong but passed</th><th scope="col">Cost per invoice</th></tr></thead>
       <tbody>
-        <tr><td>Output parses against the schema</td><td class="pend">to set</td><td class="pend">pending</td></tr>
-        <tr><td>Header field accuracy</td><td class="pend">to set</td><td class="pend">pending</td></tr>
-        <tr><td>Line-item match rate</td><td class="pend">to set</td><td class="pend">pending</td></tr>
-        <tr><td>Cost and latency per invoice</td><td class="pend">to set</td><td class="pend">pending</td></tr>
+        <tr><td>Claude Haiku 5.5</td><td>28/28</td><td>0</td><td>$0.0005</td></tr>
+        <tr><td>GPT-6 Luna</td><td>27/28</td><td>1, then fixed by a date rule</td><td>$0.0003</td></tr>
+        <tr><td>GPT-6.3 Astra</td><td>28/28</td><td>0</td><td>$0.017</td></tr>
+        <tr><td>Claude Opus 5.5</td><td>28/28</td><td>0</td><td>$0.020</td></tr>
       </tbody>
     </table>
   </div>

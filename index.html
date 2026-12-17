@@ -158,6 +158,33 @@ mark.on{background:#F2CF3D;box-shadow:none;outline:none}
 .has-on .json li[data-f]:not(.on){opacity:.5}
 @media (prefers-reduced-motion:no-preference){mark,.json li{transition:opacity .15s,background-color .15s}}
 
+/* invoice demo */
+.inv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.inv-tabs button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:40px;padding:8px 14px;font:500 14px var(--sans);cursor:pointer}
+.inv-tabs button .m{font-size:12px;margin-right:4px}
+.inv-tabs button[aria-selected="true"]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.inv-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.inv-panel[hidden]{display:none}
+.inv-img{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.inv-img img{display:block;width:100%;height:auto}
+.verdict{margin:0 0 12px;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
+.verdict.ok{background:rgba(110,190,120,.16);border:1px solid rgba(110,190,120,.5)}
+.verdict.bad{background:rgba(242,207,61,.16);border:1px solid var(--acc)}
+.inv-json{background:#1C1B18;color:#EDE9E1;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.inv-json .pane-h{color:#A8A297;border-color:#2E2C28}
+.inv-json ol{list-style:none;margin:0;padding:10px 14px 12px;font:12.5px/1.55 var(--mono)}
+.inv-json li:not(.br){margin-left:2ch}
+.inv-json code{white-space:normal;overflow-wrap:anywhere}
+.inv-json .kk{color:#A8A297}
+.inv-checks{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
+.inv-checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.inv-checks li b{color:var(--ink);font-weight:600;margin-right:4px}
+.inv-checks li.ok>span:first-child{color:#6EBE78}
+.inv-checks li.bad>span:first-child{color:#E5604D;font-weight:700}
+.inv-checks li.bad{color:var(--ink)}
+.inv-meta{font-size:12.5px;color:var(--faint);margin:10px 0 0}
+.inv-note{font-size:14px;color:var(--mute);margin:14px 0 0}
+@media (max-width:760px){.inv-panel{grid-template-columns:1fr}.inv-img{max-width:260px}}
 /* lab */
 .lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
@@ -344,6 +371,42 @@ footer{padding:34px 0 50px;color:var(--faint);font-size:14px}
   </div>
   <figcaption>Illustrative example with made-up parties.<span class="demo-hint"> Hover or tap a JSON field to see the clause it came from.</span></figcaption>
 </figure>
+</section>
+
+<section aria-labelledby="inv-try">
+  <div class="sh"><h2 id="inv-try">Pick an invoice, see what the extractor did</h2><a href="https://github.com/viveksharma0805/invoice-extractor">Code and eval</a></div>
+  <p class="lede">Three synthetic invoices from my test set, with the output my extractor really produced on them. The model reads the page; business rules decide whether it goes straight through or to a person.</p>
+  <div class="inv-tabs" role="tablist" aria-label="Sample invoices"><button type="button" role="tab" id="tab-INV-07" aria-controls="inv-INV-07" aria-selected="false"><span class="m">INV-07</span> Clean invoice</button><button type="button" role="tab" id="tab-INV-10" aria-controls="inv-INV-10" aria-selected="true"><span class="m">INV-10</span> Wrong total</button><button type="button" role="tab" id="tab-INV-19" aria-controls="inv-INV-19" aria-selected="false"><span class="m">INV-19</span> Phone photo</button></div>
+  <div class="inv-demo">
+    <div class="inv-panel" id="inv-INV-07" role="tabpanel" aria-labelledby="tab-INV-07" hidden>
+      <figure class="inv-img"><img src="demo/INV-07.jpg" alt="Synthetic invoice INV-07" loading="lazy" width="579" height="819"></figure>
+      <div class="inv-out">
+        <p class="verdict ok">PASS: goes straight through</p>
+        <div class="inv-json"><div class="pane-h"><span>extracted.json</span><span>Claude Haiku 5.5</span></div><ol><li class="br"><code>{</code></li><li><code><span class="kk">"supplier_name":</span> &quot;Liffey Office Supplies Ltd&quot;,</code></li><li><code><span class="kk">"supplier_vat_number":</span> &quot;IE1234567T&quot;,</code></li><li><code><span class="kk">"invoice_number":</span> &quot;64987&quot;,</code></li><li><code><span class="kk">"invoice_date":</span> &quot;2026-11-09&quot;,</code></li><li><code><span class="kk">"due_date":</span> &quot;2026-12-09&quot;,</code></li><li><code><span class="kk">"currency":</span> &quot;EUR&quot;,</code></li><li><code><span class="kk">"line_items":</span> [4 lines],</code></li><li><code><span class="kk">"subtotal":</span> 803.9,</code></li><li><code><span class="kk">"vat_amount":</span> 184.9,</code></li><li><code><span class="kk">"total":</span> 988.8</code></li><li class="br"><code>}</code></li></ol></div>
+        <ul class="inv-checks" aria-label="Validation checks"><li class="ok"><span aria-hidden="true">✓</span><span><b>required fields</b> all present</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat number format</b> IE1234567T</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>lines sum to subtotal</b> lines 803.90 vs subtotal 803.90</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>subtotal plus vat equals total</b> 803.90 + 184.90 = 988.80, printed 988.80</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat amount plausible</b> VAT 184.90 on 803.90</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>invoice date plausible</b> 2026-11-09 is 52 days old</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>due date after invoice date</b> 30 days payment terms</span></li></ul>
+        <p class="inv-meta m">3,347 tokens in · 293 out · $0.00048 · 1.9 s</p>
+      </div>
+    </div>
+    <div class="inv-panel" id="inv-INV-10" role="tabpanel" aria-labelledby="tab-INV-10">
+      <figure class="inv-img"><img src="demo/INV-10.jpg" alt="Synthetic invoice INV-10" loading="lazy" width="579" height="819"></figure>
+      <div class="inv-out">
+        <p class="verdict bad">FAIL: sent to human review</p>
+        <div class="inv-json"><div class="pane-h"><span>extracted.json</span><span>Claude Haiku 5.5</span></div><ol><li class="br"><code>{</code></li><li><code><span class="kk">"supplier_name":</span> &quot;Boyne IT Consulting&quot;,</code></li><li><code><span class="kk">"supplier_vat_number":</span> &quot;IE7788990P&quot;,</code></li><li><code><span class="kk">"invoice_number":</span> &quot;22156&quot;,</code></li><li><code><span class="kk">"invoice_date":</span> &quot;2026-09-14&quot;,</code></li><li><code><span class="kk">"due_date":</span> &quot;2026-10-14&quot;,</code></li><li><code><span class="kk">"currency":</span> &quot;EUR&quot;,</code></li><li><code><span class="kk">"line_items":</span> [3 lines],</code></li><li><code><span class="kk">"subtotal":</span> 2045.0,</code></li><li><code><span class="kk">"vat_amount":</span> 470.35,</code></li><li><code><span class="kk">"total":</span> 2525.35</code></li><li class="br"><code>}</code></li></ol></div>
+        <ul class="inv-checks" aria-label="Validation checks"><li class="ok"><span aria-hidden="true">✓</span><span><b>required fields</b> all present</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat number format</b> IE7788990P</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>lines sum to subtotal</b> lines 2045.00 vs subtotal 2045.00</span></li><li class="bad"><span aria-hidden="true">✗</span><span><b>subtotal plus vat equals total</b> 2045.00 + 470.35 = 2515.35, printed 2525.35</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat amount plausible</b> VAT 470.35 on 2045.00</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>invoice date plausible</b> 2026-09-14 is 108 days old</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>due date after invoice date</b> 30 days payment terms</span></li></ul>
+        <p class="inv-meta m">3,313 tokens in · 231 out · $0.00045 · 1.6 s</p>
+      </div>
+    </div>
+    <div class="inv-panel" id="inv-INV-19" role="tabpanel" aria-labelledby="tab-INV-19" hidden>
+      <figure class="inv-img"><img src="demo/INV-19.jpg" alt="Synthetic invoice INV-19" loading="lazy" width="579" height="819"></figure>
+      <div class="inv-out">
+        <p class="verdict ok">PASS: goes straight through</p>
+        <div class="inv-json"><div class="pane-h"><span>extracted.json</span><span>Claude Haiku 5.5</span></div><ol><li class="br"><code>{</code></li><li><code><span class="kk">"supplier_name":</span> &quot;Liffey Office Supplies Ltd&quot;,</code></li><li><code><span class="kk">"supplier_vat_number":</span> &quot;IE1234567T&quot;,</code></li><li><code><span class="kk">"invoice_number":</span> &quot;INV-2026511&quot;,</code></li><li><code><span class="kk">"invoice_date":</span> &quot;2026-10-06&quot;,</code></li><li><code><span class="kk">"due_date":</span> &quot;2026-11-05&quot;,</code></li><li><code><span class="kk">"currency":</span> &quot;EUR&quot;,</code></li><li><code><span class="kk">"line_items":</span> [4 lines],</code></li><li><code><span class="kk">"subtotal":</span> 636.7,</code></li><li><code><span class="kk">"vat_amount":</span> 146.45,</code></li><li><code><span class="kk">"total":</span> 783.15</code></li><li class="br"><code>}</code></li></ol></div>
+        <ul class="inv-checks" aria-label="Validation checks"><li class="ok"><span aria-hidden="true">✓</span><span><b>required fields</b> all present</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat number format</b> IE1234567T</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>lines sum to subtotal</b> lines 636.70 vs subtotal 636.70</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>subtotal plus vat equals total</b> 636.70 + 146.45 = 783.15, printed 783.15</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat amount plausible</b> VAT 146.45 on 636.70</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>invoice date plausible</b> 2026-10-06 is 86 days old</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>due date after invoice date</b> 30 days payment terms</span></li></ul>
+        <p class="inv-meta m">3,082 tokens in · 874 out · $0.00075 · 4.6 s</p>
+      </div>
+    </div>
+  </div>
+  <p class="inv-note">Recorded output from the 17 Dec 2026 eval run, no live call. A live version comes later.</p>
 </section>
 
 <section aria-labelledby="work">
@@ -675,6 +738,14 @@ sim(a, b) = 1 - lev(a, b) / max(|a|, |b|)</pre></figure>
     li.addEventListener('click',function(){show(li.dataset.f)});
   });
   box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')show(null)});
+})();
+</script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.inv-tabs [role=tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
+  });});
 })();
 </script>
 <script>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulling 30 fields out of 200-page leases with an LLM | Vivek Sharma</title>
+<meta name="description" content="Analysts read every lease, around 200 pages, to find about 30 data points. I built a pipeline that finds the right clauses, strips out who the parties are, and lets an LLM read only those clauses.">
+<meta property="og:title" content="Pulling 30 fields out of 200-page leases with an LLM | Vivek Sharma">
+<meta property="og:description" content="Analysts read every lease, around 200 pages, to find about 30 data points. I built a pipeline that finds the right clauses, strips out who the parties are, and lets an LLM read only those clauses.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viveksharma0805.github.io/work/avolon.html">
+<meta property="og:image" content="https://viveksharma0805.github.io/og-image.png?v=5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F2EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23F2CF3D'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='%23141311'%3EVS%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="me" href="../index.html#top"><img src="../photo.jpg" alt="" width="30" height="30">Vivek Sharma</a>
+    <nav aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#lab">AI Lab</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" id="theme" aria-label="Switch colour theme">Dark</button>
+  </div>
+</header>
+
+<main id="main">
+<div class="case-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">&larr; All work</a>
+    <p class="eyebrow">Avolon · Aircraft leasing · LLM extraction</p>
+    <h1>Pulling 30 fields out of 200-page leases with an LLM</h1>
+    <p class="sub">Analysts read every lease, around 200 pages, to find about 30 data points. I built a pipeline that finds the right clauses, strips out who the parties are, and lets an LLM read only those clauses.</p>
+    <div class="meta"><div class="res"><span>Result</span><b>&lt; 1 min per contract</b></div><div class=""><span>My role</span><b>Solutions Consultant, Inpute</b></div><div class=""><span>Stack</span><b>ABBYY Vantage · OpenAI API · GPT-4.1 mini</b></div></div>
+  </div>
+</div>
+<div class="wrap narrow">
+<section class="part" aria-labelledby="p1">
+  <div class="sh"><span class="n">01</span><h2 id="p1">The problem</h2></div>
+  <p>Analysts read each lease, around 200 pages, to find about 30 data points. A term could sit on page 5 or page 180. Templates and classic extraction could not reach terms buried that deep in unstructured text.</p>
+</section>
+<section class="part" aria-labelledby="p2">
+  <div class="sh"><span class="n">02</span><h2 id="p2">How it works</h2></div>
+  <p>A fixed pipeline, not an agent. Each step has one job, and only one step talks to an external model.</p><ol class="steps">
+  <li><div><b>Split into clauses</b><span class="d">ABBYY Vantage NLP finds and segments the clauses that matter.</span></div><span class="tech">Vantage NLP</span></li>
+  <li><div><b>De-identify</b><span class="d">Party names stay on our side. Nothing identifying goes out.</span></div><span class="tech">before any API call</span></li>
+  <li class="ext"><div><b>Read each field</b><span class="d">Only the de-identified clauses go to the model, with one prompt per field.</span></div><span class="tech">GPT-4.1 mini</span></li>
+  <li><div><b>Validate</b><span class="d">Rules check every answer the model gives.</span></div><span class="tech">rules per field</span></li>
+  <li><div><b>Route</b><span class="d">Passing fields go to the client's system. Doubtful ones go to a person.</span></div><span class="tech">human review</span></li>
+</ol>
+        <figure class="paper">
+    <svg class="diagram d-lg" viewBox="0 0 720 196" role="img" aria-labelledby="avT">
+      <title id="avT">Lease PDF goes to Vantage NLP for clause segmentation, then de-identification, then GPT-4.1 mini. Validation rules send passing fields to output and doubtful fields to human review.</title>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55575D"/></marker></defs>
+      <g fill="none" stroke="#55575D" stroke-width="1.4" marker-end="url(#ar)">
+        <path d="M112 62h22"/><path d="M252 62h22"/><path d="M392 62h22"/><path d="M532 62h22"/>
+        <path d="M612 88v20h-82v18"/><path d="M612 108h50v18"/>
+      </g>
+      <g fill="#fff" stroke="#17181B" stroke-width="1.2">
+        <rect x="12" y="38" width="100" height="48" rx="4"/>
+        <rect x="136" y="38" width="116" height="48" rx="4"/>
+        <rect x="276" y="38" width="116" height="48" rx="4"/>
+        <rect x="416" y="38" width="116" height="48" rx="4" fill="#FBE7A1" stroke="#C9A21A"/>
+        <rect x="556" y="38" width="112" height="48" rx="4"/>
+        <rect x="470" y="128" width="120" height="44" rx="4"/>
+        <rect x="612" y="128" width="100" height="44" rx="4" stroke-dasharray="4 3"/>
+      </g>
+      <g font-size="13" fill="#17181B" text-anchor="middle">
+        <text x="62" y="59">Lease PDF</text><text x="62" y="76" font-size="11.5" fill="#55575D">~200 pages</text>
+        <text x="194" y="59">Vantage NLP</text><text x="194" y="76" font-size="11.5" fill="#55575D">split into clauses</text>
+        <text x="334" y="59">De-identify</text><text x="334" y="76" font-size="11.5" fill="#55575D">before any API call</text>
+        <text x="474" y="59">GPT-4.1 mini</text><text x="474" y="76" font-size="11.5" fill="#55575D">OpenAI API</text>
+        <text x="612" y="59">Validation</text><text x="612" y="76" font-size="11.5" fill="#55575D">rules per field</text>
+        <text x="530" y="148">~30 fields</text><text x="530" y="164" font-size="11.5" fill="#55575D">to system</text>
+        <text x="662" y="148">Human</text><text x="662" y="164" font-size="11.5" fill="#55575D">review</text>
+      </g>
+      <text x="414" y="24" font-size="11.5" fill="#7A6000">the only step that calls an external model</text>
+    </svg>
+    <pre class="d-sm">Lease PDF (~200 pages)
+  -> Vantage NLP: split into clauses
+  -> de-identify
+  -> GPT-4.1 mini (OpenAI API)
+  -> validation rules
+       pass     -> ~30 fields to system
+       doubtful -> human review</pre>
+    <figcaption>Pipeline. Only de-identified clauses reach the external model. Drawn for this page; no client documents are shown.</figcaption>
+  </figure>
+
+</section>
+<section class="part" aria-labelledby="p3">
+  <div class="sh"><span class="n">03</span><h2 id="p3">See it on one page</h2></div>
+  <p>One page of an aircraft lease, and the fields that come out of it. Party names are read locally and never reach the model. The commercial terms go out as de-identified clauses. A clause that could be read two ways waits for a person.</p>
+  <figure class="demo">
+  <div class="demo-box">
+    <div class="lease">
+      <div class="pane-h"><span>lease_agreement_0412.pdf</span><span>p. 1 of 186</span></div>
+      <div class="lease-body">
+        <h4>AIRCRAFT OPERATING LEASE</h4>
+        <p><span class="cl">1.1</span>This Agreement is made between <mark data-f="lessor" class="k-local">Northwind Aviation DAC</mark> (the Lessor) and <mark data-f="lessee" class="k-local">Skyline Air Ltd</mark> (the Lessee) for one <mark data-f="asset" class="k-llm">Airbus A320neo, MSN 8812</mark>.</p>
+        <p><span class="cl">4.2</span>The Term shall be <mark data-f="term" class="k-llm">one hundred and forty-four months</mark> from <mark data-f="delivery" class="k-llm">the fifteenth day of March 2027</mark>, with Basic Rent of <mark data-f="rent" class="k-llm">USD 365,000</mark> payable monthly in advance.</p>
+        <p><span class="cl">17.3</span>On return, the engines shall be in <mark data-f="return" class="k-rev">half-life condition</mark> save as otherwise agreed.</p>
+      </div>
+    </div>
+    <div class="json">
+      <div class="pane-h"><span>extracted.json</span><span>7 fields</span></div>
+      <ol>
+        <li class="br"><code>{</code></li>
+        <li data-f="lessor"><code><span class="kk">"lessor":</span> "Northwind Aviation DAC",</code><span class="tag k-local">local</span></li>
+        <li data-f="lessee"><code><span class="kk">"lessee":</span> "Skyline Air Ltd",</code><span class="tag k-local">local</span></li>
+        <li data-f="asset"><code><span class="kk">"asset":</span> "A320neo, MSN 8812",</code><span class="tag k-llm">llm</span></li>
+        <li data-f="term"><code><span class="kk">"term":</span> "144 months",</code><span class="tag k-llm">llm</span></li>
+        <li data-f="delivery"><code><span class="kk">"delivery":</span> "15-03-2027",</code><span class="tag k-llm">llm</span></li>
+        <li data-f="rent"><code><span class="kk">"rent":</span> 365000,</code><span class="tag k-llm">llm</span></li>
+        <li data-f="return"><code><span class="kk">"return":</span> "half-life (ambiguous)"</code><span class="tag k-rev">review</span></li>
+        <li class="br"><code>}</code></li>
+      </ol>
+    </div>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="sw k-local" aria-hidden="true"></span>party names, never sent to the LLM</li>
+      <li><span class="sw k-llm" aria-hidden="true"></span>de-identified clause, sent to the LLM</li>
+      <li><span class="sw k-rev" aria-hidden="true"></span>human review</li>
+    </ul>
+  </div>
+  <figcaption>Illustrative example with made-up parties.<span class="demo-hint"> Hover or tap a JSON field to see the clause it came from.</span></figcaption>
+</figure>
+
+</section>
+<section class="part" aria-labelledby="p4">
+  <div class="sh"><span class="n">04</span><h2 id="p4">The decision that mattered</h2></div>
+  <div class="callout"><p><b>Never send the whole contract.</b> Segmenting first keeps the parties' names on our side, keeps the client's data protection position simple, and keeps token costs low.</p></div>
+</section>
+<section class="part" aria-labelledby="p5">
+  <div class="sh"><span class="n">05</span><h2 id="p5">Result</h2></div>
+  <p>Under a minute per contract instead of 30 to 60, on roughly 300 contracts a month, with around 90% of fields right before review.</p>
+</section>
+<section class="part" aria-labelledby="p6">
+  <div class="sh"><span class="n">06</span><h2 id="p6">What I'd change in version 2</h2></div>
+  <ul class="plain">
+  <li>Use structured outputs instead of prompts that police the answer format.</li>
+  <li>Run an automated eval set every time a prompt changes.</li>
+  <li>Retry calls that hit rate limits.</li>
+  <li>Look at AI hosted inside the platform, so contract text never leaves it at all.</li>
+</ul>
+<p>The first two are now in my <a href="../lab/invoice-extractor.html">invoice extractor</a>: structured outputs, and an eval I re-run after every prompt or rule change.</p>
+</section>
+<nav class="next" aria-label="More case studies"><a href="../index.html#work">&larr; All work</a><a href="ryanair.html">Next: Ryanair &rarr;</a></nav>
+</div>
+</main>
+<footer class="plain"><div class="wrap">Vivek Sharma · Dublin · handwritten HTML and CSS, no framework</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

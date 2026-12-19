@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice to JSON, with an eval and a safety net | Vivek Sharma</title>
+<meta name="description" content="PDF invoice in, validated JSON out. I tested four Claude and OpenAI models on 28 synthetic invoices and picked the cheapest one that made no silent errors.">
+<meta property="og:title" content="Invoice to JSON, with an eval and a safety net | Vivek Sharma">
+<meta property="og:description" content="PDF invoice in, validated JSON out. I tested four Claude and OpenAI models on 28 synthetic invoices and picked the cheapest one that made no silent errors.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://viveksharma0805.github.io/lab/invoice-extractor.html">
+<meta property="og:image" content="https://viveksharma0805.github.io/og-image.png?v=5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F2EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23F2CF3D'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='24' font-weight='700' text-anchor='middle' fill='%23141311'%3EVS%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="me" href="../index.html#top"><img src="../photo.jpg" alt="" width="30" height="30">Vivek Sharma</a>
+    <nav aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#lab">AI Lab</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" id="theme" aria-label="Switch colour theme">Dark</button>
+  </div>
+</header>
+
+<main id="main">
+<div class="case-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#lab">&larr; All projects</a>
+    <p class="eyebrow">AI Builder Lab 01 · Shipped December 2026</p>
+    <h1>Invoice to JSON, with an eval and a safety net</h1>
+    <p class="sub">PDF invoice in, validated JSON out. I tested four Claude and OpenAI models on 28 synthetic invoices and picked the cheapest one that made no silent errors.</p>
+    <div class="meta"><div class="res"><span>Pick</span><b>Claude Haiku 5.5: 28/28</b></div><div class=""><span>Data</span><b>28 synthetic invoices, no client data</b></div><div class=""><span>Stack</span><b>Python · Claude + OpenAI APIs · Pydantic</b></div></div>
+    <a class="btn" href="https://github.com/viveksharma0805/invoice-extractor">View the code on GitHub</a>
+  </div>
+</div>
+<div class="wrap narrow">
+<section class="part" aria-labelledby="p1">
+  <div class="sh"><span class="n">01</span><h2 id="p1">The problem</h2></div>
+  <p>Accounts payable teams re-key invoice data by hand, and template tools break when a new supplier layout arrives. An LLM reads any layout, but it can return a confident wrong number. So this project pairs extraction with validation rules and an eval set, and every design choice comes with a number behind it.</p>
+</section>
+<section class="part" aria-labelledby="p2">
+  <div class="sh"><span class="n">02</span><h2 id="p2">How it works</h2></div>
+  <p>The engine knows nothing about invoices. Invoices are the first "document pack": a folder with a schema, a prompt and rules. A new document type is a new folder, not a new project.</p><ol class="steps">
+  <li><div><b>Load the document pack</b><span class="d">The invoice schema, prompt and business rules.</span></div><span class="tech">pack</span></li>
+  <li class="ext"><div><b>Ask the model for structured output</b><span class="d">Claude or OpenAI returns JSON that must match the schema.</span></div><span class="tech">Claude / OpenAI API</span></li>
+  <li><div><b>Validate with business rules</b><span class="d">Required fields, VAT number format, lines add up, subtotal plus VAT equals total, dates make sense.</span></div><span class="tech">rules</span></li>
+  <li><div><b>Route</b><span class="d">PASS goes straight through. FAIL goes to a person.</span></div><span class="tech">human review</span></li>
+  <li><div><b>Score against correct answers</b><span class="d">Every field of every invoice, for every model.</span></div><span class="tech">eval</span></li>
+</ol>
+
+</section>
+<section class="part" aria-labelledby="p3">
+  <div class="sh"><span class="n">03</span><h2 id="p3">Try it</h2></div>
+  <p>Three of the test invoices, with the output the extractor really produced on them.</p>
+  <div class="inv-tabs" role="tablist" aria-label="Sample invoices"><button type="button" role="tab" id="tab-INV-07" aria-controls="inv-INV-07" aria-selected="false"><span class="m">INV-07</span> Clean invoice</button><button type="button" role="tab" id="tab-INV-10" aria-controls="inv-INV-10" aria-selected="true"><span class="m">INV-10</span> Wrong total</button><button type="button" role="tab" id="tab-INV-19" aria-controls="inv-INV-19" aria-selected="false"><span class="m">INV-19</span> Phone photo</button></div>
+  <div class="inv-demo">
+    <div class="inv-panel" id="inv-INV-07" role="tabpanel" aria-labelledby="tab-INV-07" hidden>
+      <figure class="inv-img"><img src="../demo/INV-07.jpg" alt="Synthetic invoice INV-07" loading="lazy" width="579" height="819"></figure>
+      <div class="inv-out">
+        <p class="verdict ok">PASS: goes straight through</p>
+        <div class="inv-json"><div class="pane-h"><span>extracted.json</span><span>Claude Haiku 5.5</span></div><ol><li class="br"><code>{</code></li><li><code><span class="kk">"supplier_name":</span> &quot;Liffey Office Supplies Ltd&quot;,</code></li><li><code><span class="kk">"supplier_vat_number":</span> &quot;IE1234567T&quot;,</code></li><li><code><span class="kk">"invoice_number":</span> &quot;64987&quot;,</code></li><li><code><span class="kk">"invoice_date":</span> &quot;2026-11-09&quot;,</code></li><li><code><span class="kk">"due_date":</span> &quot;2026-12-09&quot;,</code></li><li><code><span class="kk">"currency":</span> &quot;EUR&quot;,</code></li><li><code><span class="kk">"line_items":</span> [4 lines],</code></li><li><code><span class="kk">"subtotal":</span> 803.9,</code></li><li><code><span class="kk">"vat_amount":</span> 184.9,</code></li><li><code><span class="kk">"total":</span> 988.8</code></li><li class="br"><code>}</code></li></ol></div>
+        <ul class="inv-checks" aria-label="Validation checks"><li class="ok"><span aria-hidden="true">✓</span><span><b>required fields</b> all present</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat number format</b> IE1234567T</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>lines sum to subtotal</b> lines 803.90 vs subtotal 803.90</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>subtotal plus vat equals total</b> 803.90 + 184.90 = 988.80, printed 988.80</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat amount plausible</b> VAT 184.90 on 803.90</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>invoice date plausible</b> 2026-11-09 is 52 days old</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>due date after invoice date</b> 30 days payment terms</span></li></ul>
+        <p class="inv-meta m">3,347 tokens in · 293 out · $0.00048 · 1.9 s</p>
+      </div>
+    </div>
+    <div class="inv-panel" id="inv-INV-10" role="tabpanel" aria-labelledby="tab-INV-10">
+      <figure class="inv-img"><img src="../demo/INV-10.jpg" alt="Synthetic invoice INV-10" loading="lazy" width="579" height="819"></figure>
+      <div class="inv-out">
+        <p class="verdict bad">FAIL: sent to human review</p>
+        <div class="inv-json"><div class="pane-h"><span>extracted.json</span><span>Claude Haiku 5.5</span></div><ol><li class="br"><code>{</code></li><li><code><span class="kk">"supplier_name":</span> &quot;Boyne IT Consulting&quot;,</code></li><li><code><span class="kk">"supplier_vat_number":</span> &quot;IE7788990P&quot;,</code></li><li><code><span class="kk">"invoice_number":</span> &quot;22156&quot;,</code></li><li><code><span class="kk">"invoice_date":</span> &quot;2026-09-14&quot;,</code></li><li><code><span class="kk">"due_date":</span> &quot;2026-10-14&quot;,</code></li><li><code><span class="kk">"currency":</span> &quot;EUR&quot;,</code></li><li><code><span class="kk">"line_items":</span> [3 lines],</code></li><li><code><span class="kk">"subtotal":</span> 2045.0,</code></li><li><code><span class="kk">"vat_amount":</span> 470.35,</code></li><li><code><span class="kk">"total":</span> 2525.35</code></li><li class="br"><code>}</code></li></ol></div>
+        <ul class="inv-checks" aria-label="Validation checks"><li class="ok"><span aria-hidden="true">✓</span><span><b>required fields</b> all present</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat number format</b> IE7788990P</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>lines sum to subtotal</b> lines 2045.00 vs subtotal 2045.00</span></li><li class="bad"><span aria-hidden="true">✗</span><span><b>subtotal plus vat equals total</b> 2045.00 + 470.35 = 2515.35, printed 2525.35</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat amount plausible</b> VAT 470.35 on 2045.00</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>invoice date plausible</b> 2026-09-14 is 108 days old</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>due date after invoice date</b> 30 days payment terms</span></li></ul>
+        <p class="inv-meta m">3,313 tokens in · 231 out · $0.00045 · 1.6 s</p>
+      </div>
+    </div>
+    <div class="inv-panel" id="inv-INV-19" role="tabpanel" aria-labelledby="tab-INV-19" hidden>
+      <figure class="inv-img"><img src="../demo/INV-19.jpg" alt="Synthetic invoice INV-19" loading="lazy" width="579" height="819"></figure>
+      <div class="inv-out">
+        <p class="verdict ok">PASS: goes straight through</p>
+        <div class="inv-json"><div class="pane-h"><span>extracted.json</span><span>Claude Haiku 5.5</span></div><ol><li class="br"><code>{</code></li><li><code><span class="kk">"supplier_name":</span> &quot;Liffey Office Supplies Ltd&quot;,</code></li><li><code><span class="kk">"supplier_vat_number":</span> &quot;IE1234567T&quot;,</code></li><li><code><span class="kk">"invoice_number":</span> &quot;INV-2026511&quot;,</code></li><li><code><span class="kk">"invoice_date":</span> &quot;2026-10-06&quot;,</code></li><li><code><span class="kk">"due_date":</span> &quot;2026-11-05&quot;,</code></li><li><code><span class="kk">"currency":</span> &quot;EUR&quot;,</code></li><li><code><span class="kk">"line_items":</span> [4 lines],</code></li><li><code><span class="kk">"subtotal":</span> 636.7,</code></li><li><code><span class="kk">"vat_amount":</span> 146.45,</code></li><li><code><span class="kk">"total":</span> 783.15</code></li><li class="br"><code>}</code></li></ol></div>
+        <ul class="inv-checks" aria-label="Validation checks"><li class="ok"><span aria-hidden="true">✓</span><span><b>required fields</b> all present</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat number format</b> IE1234567T</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>lines sum to subtotal</b> lines 636.70 vs subtotal 636.70</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>subtotal plus vat equals total</b> 636.70 + 146.45 = 783.15, printed 783.15</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>vat amount plausible</b> VAT 146.45 on 636.70</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>invoice date plausible</b> 2026-10-06 is 86 days old</span></li><li class="ok"><span aria-hidden="true">✓</span><span><b>due date after invoice date</b> 30 days payment terms</span></li></ul>
+        <p class="inv-meta m">3,082 tokens in · 874 out · $0.00075 · 4.6 s</p>
+      </div>
+    </div>
+  </div>
+<p class="note">Recorded output from the 17 Dec 2026 eval run, no live call. A live version comes later.</p>
+</section>
+<section class="part" aria-labelledby="p4">
+  <div class="sh"><span class="n">04</span><h2 id="p4">Results</h2></div>
+  <div class="tbl">
+  <table>
+    <caption>28 synthetic invoices (18 clean, 10 hard), December 2026. "Wrong but passed" means an error the rules didn't catch.</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Fully correct</th><th scope="col">Wrong but passed</th><th scope="col">Cost per invoice</th></tr></thead>
+    <tbody>
+      <tr><td><b>Claude Haiku 5.5</b></td><td>28/28</td><td>0</td><td>$0.0005</td></tr>
+      <tr><td>GPT-6 Luna</td><td>27/28</td><td>1, then fixed by a date rule</td><td>$0.0003</td></tr>
+      <tr><td>GPT-6.3 Astra</td><td>28/28</td><td>0</td><td>$0.017</td></tr>
+      <tr><td>Claude Opus 5.5</td><td>28/28</td><td>0</td><td>$0.020</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>On clean invoices every model scored 100%, and the large models cost about 40x more for nothing. On the hard invoices the small Claude model matched the large ones.</p>
+<h3 class="small">What the misses taught me</h3>
+<ul class="plain">
+  <li><b>"Tax point" on a UK invoice.</b> In the first run both OpenAI models returned no invoice date, because the label said "Tax point". Validation caught it as a missing required field, so it went to a person, not into the system. The second prompt lists the other labels an invoice date can have.</li>
+  <li><b>A misread year on a phone photo.</b> Luna read 2025 instead of 2026. The maths still added up, so validation passed it: a silent error. I added date plausibility rules, and that exact miss now goes to review.</li>
+</ul>
+</section>
+<section class="part" aria-labelledby="p5">
+  <div class="sh"><span class="n">05</span><h2 id="p5">The decisions that mattered</h2></div>
+  <div class="callout"><p><b>A small model plus rules, not a big model.</b> The rules catch what the model misses, and the small model costs about 1/35 as much.</p></div>
+<div class="callout"><p><b>Count "wrong but passed", not just accuracy.</b> A wrong value that the rules let through is the error nobody notices in production, so that is the number I watch.</p></div>
+<div class="callout"><p><b>An engine plus packs.</b> About an hour or two more work, and the next document type reuses everything.</p></div>
+</section>
+<section class="part" aria-labelledby="p6">
+  <div class="sh"><span class="n">06</span><h2 id="p6">Next</h2></div>
+  <p>Lab 03 is RAG with citations over public health-insurer coverage policies, scored on citation accuracy and on saying "I don't know".</p>
+</section>
+<nav class="next" aria-label="More case studies"><a href="../index.html#lab">&larr; All projects</a><a href="https://github.com/viveksharma0805/invoice-extractor/blob/main/WRITEUP.md">Read the write-up &rarr;</a></nav>
+</div>
+</main>
+<footer class="plain"><div class="wrap">Vivek Sharma · Dublin · handwritten HTML and CSS, no framework</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -67,12 +67,12 @@
       <g fill="#fff" stroke="#17181B" stroke-width="1.2"><rect x="12" y="38" width="120" height="48" rx="4"/><rect x="156" y="38" width="120" height="48" rx="4"/><rect x="300" y="38" width="120" height="48" rx="4"/><rect x="444" y="38" width="120" height="48" rx="4"/><rect x="588" y="38" width="120" height="48" rx="4"/><rect x="588" y="128" width="120" height="44" rx="4" stroke-dasharray="4 3"/></g>
       <g font-size="13" fill="#17181B" text-anchor="middle"><text x="72" y="59">Power Platform</text><text x="72" y="76" font-size="11.5" fill="#55575D">custom connector</text><text x="216" y="59">API Management</text><text x="216" y="76" font-size="11.5" fill="#55575D">one way in</text><text x="360" y="59">Azure Function</text><text x="360" y="76" font-size="11.5" fill="#55575D">managed identity</text><text x="504" y="59">Azure storage</text><text x="504" y="76" font-size="11.5" fill="#55575D">the form lands</text><text x="648" y="59">Doc Intelligence</text><text x="648" y="76" font-size="11.5" fill="#55575D">reads the form</text><text x="648" y="148">Power Apps</text><text x="648" y="164" font-size="11.5" fill="#55575D">staff review</text></g>
     </svg>
-    <pre class="d-sm">Power Platform (custom connector)
-  -> API Management (one way in)
-  -> Azure Function (managed identity)
-  -> Azure storage (the form lands)
-  -> Doc Intelligence (reads the form)
-       otherwise -> Power Apps (staff review)</pre>
+    <svg class="diagram d-sm" viewBox="0 0 400 358" role="img" aria-labelledby="apDm"><title id="apDm">The Power Platform calls a custom connector, through API Management, to an Azure Function with a managed identity, which stores the form in Azure. Document Intelligence extracts it and staff review the result in Power Apps.</title>
+      <defs><marker id="arm-apD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55575D"/></marker></defs>
+      <g fill="none" stroke="#55575D" stroke-width="1.5" marker-end="url(#arm-apD)"><path d="M128 60v20"/><path d="M128 132v20"/><path d="M128 204v20"/><path d="M128 276v20"/><path d="M246 323h28"/></g>
+      <g fill="#fff" stroke="#17181B" stroke-width="1.3"><rect x="10" y="10" width="236" height="50" rx="5"/><rect x="10" y="82" width="236" height="50" rx="5"/><rect x="10" y="154" width="236" height="50" rx="5"/><rect x="10" y="226" width="236" height="50" rx="5"/><rect x="10" y="298" width="236" height="50" rx="5"/><rect x="276" y="298" width="118" height="50" rx="5" stroke-dasharray="4 3"/></g>
+      <g font-size="16" fill="#17181B" text-anchor="middle"><text x="128" y="32">Power Platform</text><text x="128" y="50" font-size="13" fill="#55575D">custom connector</text><text x="128" y="104">API Management</text><text x="128" y="122" font-size="13" fill="#55575D">one way in</text><text x="128" y="176">Azure Function</text><text x="128" y="194" font-size="13" fill="#55575D">managed identity</text><text x="128" y="248">Azure storage</text><text x="128" y="266" font-size="13" fill="#55575D">the form lands</text><text x="128" y="320">Doc Intelligence</text><text x="128" y="338" font-size="13" fill="#55575D">reads the form</text><text x="335" y="320">Power Apps</text><text x="335" y="338" font-size="13" fill="#55575D">staff review</text></g>
+    </svg>
     <figcaption>Flow, drawn for this page. No keys are stored anywhere in it.</figcaption>
   </figure>
 </section>

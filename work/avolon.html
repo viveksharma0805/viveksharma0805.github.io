@@ -88,13 +88,12 @@
       </g>
       <text x="414" y="24" font-size="11.5" fill="#7A6000">the only step that calls an external model</text>
     </svg>
-    <pre class="d-sm">Lease PDF (~200 pages)
-  -> Vantage NLP: split into clauses
-  -> de-identify
-  -> GPT-4.1 mini (OpenAI API)
-  -> validation rules
-       pass     -> ~30 fields to system
-       doubtful -> human review</pre>
+    <svg class="diagram d-sm" viewBox="0 0 400 430" role="img" aria-labelledby="avDm"><title id="avDm">Lease PDF goes to Vantage NLP, then de-identification, then GPT-4.1 mini, then validation. Passing fields go to the system, doubtful ones to a person.</title>
+      <defs><marker id="arm-avD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55575D"/></marker></defs>
+      <g fill="none" stroke="#55575D" stroke-width="1.5" marker-end="url(#arm-avD)"><path d="M128 60v20"/><path d="M128 132v20"/><path d="M128 204v20"/><path d="M128 276v20"/><path d="M128 348v20"/><path d="M246 323h28"/></g>
+      <g fill="#fff" stroke="#17181B" stroke-width="1.3"><rect x="10" y="10" width="236" height="50" rx="5"/><rect x="10" y="82" width="236" height="50" rx="5"/><rect x="10" y="154" width="236" height="50" rx="5"/><rect x="10" y="226" width="236" height="50" rx="5" fill="#FBE7A1" stroke="#C9A21A"/><rect x="10" y="298" width="236" height="50" rx="5"/><rect x="10" y="370" width="236" height="50" rx="5"/><rect x="276" y="298" width="118" height="50" rx="5" stroke-dasharray="4 3"/></g>
+      <g font-size="16" fill="#17181B" text-anchor="middle"><text x="128" y="32">Lease PDF</text><text x="128" y="50" font-size="13" fill="#55575D">~200 pages</text><text x="128" y="104">Vantage NLP</text><text x="128" y="122" font-size="13" fill="#55575D">split into clauses</text><text x="128" y="176">De-identify</text><text x="128" y="194" font-size="13" fill="#55575D">before any API call</text><text x="128" y="248">GPT-4.1 mini</text><text x="128" y="266" font-size="13" fill="#55575D">the only external call</text><text x="128" y="320">Validation</text><text x="128" y="338" font-size="13" fill="#55575D">rules per field</text><text x="128" y="392">~30 fields</text><text x="128" y="410" font-size="13" fill="#55575D">to the system</text><text x="335" y="320">Person</text><text x="335" y="338" font-size="13" fill="#55575D">doubtful</text></g>
+    </svg>
     <figcaption>Pipeline. Only de-identified clauses reach the external model. Drawn for this page; no client documents are shown.</figcaption>
   </figure>
 

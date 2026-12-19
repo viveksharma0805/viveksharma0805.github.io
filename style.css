@@ -293,5 +293,5 @@ footer.plain .wrap{border-top:1px solid var(--line)}
 .paper figcaption{font-size:14px;color:#5C574E;margin-top:8px}
 .paper pre{margin:0;background:none;border:0;padding:0;color:#1A1915}
 .diagram{width:100%;height:auto;display:block}
-.d-sm{display:none;font-size:13.5px}
+.d-sm{display:none}
 @media (max-width:640px){.d-lg{display:none}.d-sm{display:block}}

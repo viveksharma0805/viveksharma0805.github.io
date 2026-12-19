@@ -6,19 +6,28 @@ Senior AI Consultant at Optum, working on generative AI for healthcare: RAG, LLM
 
 ## What's on the site
 
-- **Intro**: who I am, plus a short at-a-glance panel.
-- **Lease to JSON demo**: hover or tap an extracted field to see the clause it came from (made-up parties).
-- **Invoice demo**: three synthetic invoices with the output my extractor really produced (recorded, no live call), the validation checks and PASS / human review.
-- **Selected client work**: four cases (Avolon, Ryanair, fuzzy matching, An Post). Each row opens into problem, what I built, the decision and the result.
-- **AI Builder Lab**: my hands-on AI projects, each with an eval.
-  - [hello-ai-apis](https://github.com/viveksharma0805/hello-ai-apis): Claude and OpenAI from one Python script.
-  - [invoice-extractor](https://github.com/viveksharma0805/invoice-extractor): PDF invoice to validated JSON, 4 models compared on 28 synthetic invoices.
-- **How I work, lessons, also shipped, career path, now, contact.**
-- Dark by default, with a light mode switch.
+The home page is a short summary in six numbered sections. The detail lives on one case-study page per project.
+
+- **Hero**: one line ("I turn messy invoices / leases / forms / documents into decisions", typed out), two sentences, photo.
+- **01 About me**: who I am, an at-a-glance panel, and one personal line.
+- **02 Selected client work**: four cards (Avolon, Ryanair, fuzzy matching, An Post), each linking to its case study.
+- **03 AI Builder Lab**: my hands-on AI projects, plus the invoice demo: three synthetic invoices with the output my extractor really produced (recorded, no live call), the checks and PASS / human review.
+- **04 How I work**: four things I help with, each with the habit behind it.
+- **05 Experience**: career path, what I'm doing now, smaller pieces of work.
+- **06 Contact**: links and a contact form.
+
+Case studies (same template: problem, how it works step by step, the decision that mattered, result):
+
+- `work/avolon.html` (with the lease-to-JSON demo: hover or tap a field to see its clause, made-up parties)
+- `work/ryanair.html`, `work/fuzzy-matching.html`, `work/an-post.html`
+- `lab/invoice-extractor.html` (Lab 01, with the eval results)
+
+Light "paper" theme by default, with a dark mode switch.
 
 ## How it's built
 
-- One static `index.html`: plain HTML, CSS and a little vanilla JavaScript. No framework, no build step.
+- Plain HTML pages, one shared `style.css` and one small `site.js` (theme switch, typing animation, demos, contact form). No framework, no build step.
+- The typing animation is skipped for visitors who turn on "reduce motion", and screen readers get the full sentence.
 - Hosted free on **GitHub Pages** from the `main` branch. Every push to `main` updates the live site.
 - The contact form posts to Web3Forms. Its access key is public by design (it only allows sending to my inbox).
 

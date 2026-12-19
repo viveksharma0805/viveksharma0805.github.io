@@ -43,7 +43,7 @@
     <p class="eyebrow">Ryanair · Accounts payable · Document capture</p>
     <h1>From a three-supplier pilot to every supplier in two months</h1>
     <p class="sub">Invoices and credit notes arrive from a long list of suppliers in many layouts, and every line has to match a purchase order.</p>
-    <div class="meta"><div class="res"><span>Result</span><b>100K docs in 6 months</b></div><div class=""><span>My role</span><b>Solutions Consultant, Inpute</b></div><div class=""><span>Straight-through</span><b>55% with no human touch</b></div></div>
+    <div class="meta"><div class="res"><span>Result</span><b>100K docs in 6 months</b></div><div class=""><span>My role</span><b>Lead developer at Inpute: presales, design, build, UAT, support</b></div><div class=""><span>Straight-through</span><b>55% with no human touch</b></div></div>
   </div>
 </div>
 <div class="wrap narrow">
@@ -60,7 +60,21 @@
   <li><div><b>Machine learning for the long tail</b><span class="d">Suppliers without a template are handled by ML.</span></div><span class="tech">ML</span></li>
   <li><div><b>Check against purchase orders</b><span class="d">Every line is matched to a PO before it posts.</span></div><span class="tech">PO match</span></li>
 </ol>
-
+<figure class="paper">
+    <svg class="diagram d-lg" viewBox="0 0 720 196" role="img" aria-labelledby="ryD"><title id="ryD">Supplier documents are classified as invoice or credit note, extracted with a template or machine learning, matched to the purchase order, then posted. Documents that need a fix go to a person.</title>
+      <defs><marker id="ar-ryD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55575D"/></marker></defs>
+      <g fill="none" stroke="#55575D" stroke-width="1.4" marker-end="url(#ar-ryD)"><path d="M132 62h22"/><path d="M276 62h22"/><path d="M420 62h22"/><path d="M564 62h22"/><path d="M504 88v36"/></g>
+      <g fill="#fff" stroke="#17181B" stroke-width="1.2"><rect x="12" y="38" width="120" height="48" rx="4"/><rect x="156" y="38" width="120" height="48" rx="4"/><rect x="300" y="38" width="120" height="48" rx="4"/><rect x="444" y="38" width="120" height="48" rx="4"/><rect x="588" y="38" width="120" height="48" rx="4"/><rect x="444" y="128" width="120" height="44" rx="4" stroke-dasharray="4 3"/></g>
+      <g font-size="13" fill="#17181B" text-anchor="middle"><text x="72" y="59">Supplier docs</text><text x="72" y="76" font-size="11.5" fill="#55575D">many layouts</text><text x="216" y="59">Classify</text><text x="216" y="76" font-size="11.5" fill="#55575D">invoice or credit note</text><text x="360" y="59">Extract</text><text x="360" y="76" font-size="11.5" fill="#55575D">template or ML</text><text x="504" y="59">Match to PO</text><text x="504" y="76" font-size="11.5" fill="#55575D">every line</text><text x="648" y="59">Post</text><text x="648" y="76" font-size="11.5" fill="#55575D">no human touch</text><text x="504" y="148">Person</text><text x="504" y="164" font-size="11.5" fill="#55575D">fixes the rest</text></g>
+    </svg>
+    <pre class="d-sm">Supplier docs (many layouts)
+  -> Classify (invoice or credit note)
+  -> Extract (template or ML)
+  -> Match to PO (every line)
+  -> Post (no human touch)
+       otherwise -> Person (fixes the rest)</pre>
+    <figcaption>Pipeline, drawn for this page. No client documents are shown.</figcaption>
+  </figure>
 </section>
 <section class="part" aria-labelledby="p3">
   <div class="sh"><span class="n">03</span><h2 id="p3">The decision that mattered</h2></div>
@@ -68,7 +82,7 @@
 </section>
 <section class="part" aria-labelledby="p4">
   <div class="sh"><span class="n">04</span><h2 id="p4">Result</h2></div>
-  <p>Every supplier was live two months after the pilot. 100K documents in the first six months, 55% with no human touch. Ryanair came back for two more projects.</p>
+  <p>Every supplier was live two months after the pilot. 100K documents in the first six months, 55% with no human touch. Ryanair came back for two more projects.</p><p>Measured on the project dashboard, which tracked field-level accuracy, the straight-through rate, and how many documents went through with and without a correction.</p>
 </section>
 <section class="part" aria-labelledby="lesson-poc">
   <div class="sh"><span class="n">05</span><h2 id="lesson-poc">The lesson behind it: the PoC I lost at 90%</h2></div>

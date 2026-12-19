@@ -43,7 +43,7 @@
     <p class="eyebrow">An Post · Secure intake · Azure</p>
     <h1>Secure form processing with no stored secrets</h1>
     <p class="sub">Forms needed to move from the Power Platform into Azure storage and through extraction, without credentials sitting inside a connection.</p>
-    <div class="meta"><div class="res"><span>Result</span><b>0 secrets stored</b></div><div class=""><span>My role</span><b>Solutions Consultant, Inpute</b></div><div class=""><span>Stack</span><b>Azure Function · APIM · Document Intelligence</b></div></div>
+    <div class="meta"><div class="res"><span>Result</span><b>0 secrets stored</b></div><div class=""><span>My role</span><b>Lead developer at Inpute: presales, design, build, UAT, support</b></div><div class=""><span>Stack</span><b>Azure Function · APIM · Document Intelligence</b></div></div>
   </div>
 </div>
 <div class="wrap narrow">
@@ -60,7 +60,21 @@
   <li><div><b>Extraction</b><span class="d">Azure Document Intelligence reads the form.</span></div><span class="tech">Document Intelligence</span></li>
   <li><div><b>People check the result</b><span class="d">Staff review the output in a Power Apps canvas app.</span></div><span class="tech">Power Apps</span></li>
 </ol>
-
+<figure class="paper">
+    <svg class="diagram d-lg" viewBox="0 0 720 196" role="img" aria-labelledby="apD"><title id="apD">The Power Platform calls a custom connector, through API Management, to an Azure Function with a managed identity, which stores the form in Azure. Document Intelligence extracts it and staff review the result in Power Apps.</title>
+      <defs><marker id="ar-apD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55575D"/></marker></defs>
+      <g fill="none" stroke="#55575D" stroke-width="1.4" marker-end="url(#ar-apD)"><path d="M132 62h22"/><path d="M276 62h22"/><path d="M420 62h22"/><path d="M564 62h22"/><path d="M648 88v36"/></g>
+      <g fill="#fff" stroke="#17181B" stroke-width="1.2"><rect x="12" y="38" width="120" height="48" rx="4"/><rect x="156" y="38" width="120" height="48" rx="4"/><rect x="300" y="38" width="120" height="48" rx="4"/><rect x="444" y="38" width="120" height="48" rx="4"/><rect x="588" y="38" width="120" height="48" rx="4"/><rect x="588" y="128" width="120" height="44" rx="4" stroke-dasharray="4 3"/></g>
+      <g font-size="13" fill="#17181B" text-anchor="middle"><text x="72" y="59">Power Platform</text><text x="72" y="76" font-size="11.5" fill="#55575D">custom connector</text><text x="216" y="59">API Management</text><text x="216" y="76" font-size="11.5" fill="#55575D">one way in</text><text x="360" y="59">Azure Function</text><text x="360" y="76" font-size="11.5" fill="#55575D">managed identity</text><text x="504" y="59">Azure storage</text><text x="504" y="76" font-size="11.5" fill="#55575D">the form lands</text><text x="648" y="59">Doc Intelligence</text><text x="648" y="76" font-size="11.5" fill="#55575D">reads the form</text><text x="648" y="148">Power Apps</text><text x="648" y="164" font-size="11.5" fill="#55575D">staff review</text></g>
+    </svg>
+    <pre class="d-sm">Power Platform (custom connector)
+  -> API Management (one way in)
+  -> Azure Function (managed identity)
+  -> Azure storage (the form lands)
+  -> Doc Intelligence (reads the form)
+       otherwise -> Power Apps (staff review)</pre>
+    <figcaption>Flow, drawn for this page. No keys are stored anywhere in it.</figcaption>
+  </figure>
 </section>
 <section class="part" aria-labelledby="p3">
   <div class="sh"><span class="n">03</span><h2 id="p3">The decision that mattered</h2></div>

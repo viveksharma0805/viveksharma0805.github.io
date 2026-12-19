@@ -43,7 +43,7 @@
     <p class="eyebrow">Logistics client · Then a product add-on</p>
     <h1>A fuzzy-matching engine for a 100K-record catalogue</h1>
     <p class="sub">Real invoice lines rarely match a catalogue record field for field. This engine scores the closest match instead of demanding an exact one.</p>
-    <div class="meta"><div class="res"><span>Result</span><b>Resold as an add-on</b></div><div class=""><span>My role</span><b>Solutions Consultant, Inpute</b></div><div class=""><span>Stack</span><b>JavaScript · Levenshtein · weighted scores</b></div></div>
+    <div class="meta"><div class="res"><span>Result</span><b>Resold as an add-on</b></div><div class=""><span>My role</span><b>Lead developer at Inpute: presales, design, build, UAT, support</b></div><div class=""><span>Stack</span><b>JavaScript · Levenshtein · weighted scores</b></div></div>
   </div>
 </div>
 <div class="wrap narrow">
@@ -56,9 +56,22 @@
   <ol class="steps">
   <li><div><b>Score several fields</b><span class="d">Each invoice field is compared with the matching catalogue field, and each has a weight.</span></div><span class="tech">weighted fields</span></li>
   <li><div><b>Compare the free text</b><span class="d">Levenshtein distance on the descriptions turns "nearly the same" into a number.</span></div><span class="tech">Levenshtein</span></li>
-  <li><div><b>Pick the best match</b><span class="d">The highest score wins, but only above a threshold. Below it, a person decides.</span></div><span class="tech">threshold</span></li>
+  <li><div><b>Pick the best match</b><span class="d">The highest score wins, but only if it clears a threshold.</span></div><span class="tech">threshold</span></li>
 </ol>
-
+<figure class="paper">
+    <svg class="diagram d-lg" viewBox="0 0 720 110" role="img" aria-labelledby="fzD"><title id="fzD">An invoice line is scored against catalogue records on weighted fields and text similarity, and the best match above a threshold is accepted.</title>
+      <defs><marker id="ar-fzD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#55575D"/></marker></defs>
+      <g fill="none" stroke="#55575D" stroke-width="1.4" marker-end="url(#ar-fzD)"><path d="M132 62h22"/><path d="M276 62h22"/><path d="M420 62h22"/><path d="M564 62h22"/></g>
+      <g fill="#fff" stroke="#17181B" stroke-width="1.2"><rect x="12" y="38" width="120" height="48" rx="4"/><rect x="156" y="38" width="120" height="48" rx="4"/><rect x="300" y="38" width="120" height="48" rx="4"/><rect x="444" y="38" width="120" height="48" rx="4"/><rect x="588" y="38" width="120" height="48" rx="4"/></g>
+      <g font-size="13" fill="#17181B" text-anchor="middle"><text x="72" y="59">Invoice line</text><text x="72" y="76" font-size="11.5" fill="#55575D">from extraction</text><text x="216" y="59">Score fields</text><text x="216" y="76" font-size="11.5" fill="#55575D">with weights</text><text x="360" y="59">Compare text</text><text x="360" y="76" font-size="11.5" fill="#55575D">Levenshtein</text><text x="504" y="59">Best match</text><text x="504" y="76" font-size="11.5" fill="#55575D">above threshold</text><text x="648" y="59">Catalogue</text><text x="648" y="76" font-size="11.5" fill="#55575D">100K+ records</text></g>
+    </svg>
+    <pre class="d-sm">Invoice line (from extraction)
+  -> Score fields (with weights)
+  -> Compare text (Levenshtein)
+  -> Best match (above threshold)
+  -> Catalogue (100K+ records)</pre>
+    <figcaption>How a line finds its record, drawn for this page.</figcaption>
+  </figure>
 <div style="margin-top:22px">  <p>Why the weights matter, with a small example. The numbers are illustrative, not production weights.</p>
 <figure class="paper"><pre>invoice line   "hex bolt m8x30 zinc"
 supplier       S-104

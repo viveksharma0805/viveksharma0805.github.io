@@ -1,10 +1,10 @@
 /* Vivek Sharma portfolio: shared styles for the home page and the case-study pages.
    Light "paper" theme is the default. Dark is the toggle (html[data-theme="dark"]). */
 :root{
-  --bg:#FAF9F6; --card:#FFFFFF; --bg2:#F0EEE8; --line:#E3DFD6;
+  --bg:#FFFFFF; --card:#FFFFFF; --bg2:#F3F2EE; --line:#E4E1DA;
   --ink:#1A1915; --mute:#4D483F; --faint:#6B655A;
   --acc:#F2CF3D; --acc-ink:#7A5C00; --hl:#FBE27A;
-  --btn:#1A1915; --on-btn:#FAF9F6;
+  --btn:#1A1915; --on-btn:#FFFFFF;
   --band:#1A1915; --band-ink:#F1EDE4; --band-mute:#BDB7AB;
   --shadow:0 10px 30px -12px rgba(40,32,10,.22);
   --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;

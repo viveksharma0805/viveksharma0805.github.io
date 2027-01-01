@@ -76,39 +76,52 @@
 
 <section aria-labelledby="work">
   <div class="sh"><span class="n">02</span><h2 id="work">Selected client work</h2></div>
-  <p class="lede">Real projects from my time at Inpute. Each case study covers the problem, how it works, the decision that mattered and the result. Client data stays private.</p>
-  <div class="grid2">
-    <article class="card lift">
-      <span class="kick">Avolon · Aircraft leasing</span>
-      <h3>Pulling 30 fields out of 200-page leases with an LLM</h3>
-      <p>Vantage NLP finds the clauses, only de-identified text reaches GPT-4.1 mini, and a person checks the doubtful fields.</p>
-      <div class="big">&lt; 1 min<small>per contract, down from 30 to 60</small></div>
-      <ul class="tags"><li>ABBYY Vantage</li><li>OpenAI API</li><li>De-identification</li></ul>
-      <a class="more" href="work/avolon.html">Read the case study</a>
+  <p class="lede">Real projects from my time at Inpute. Each card shows how it works at a glance. Open one for the problem, the decision that mattered and the result. Client data stays private.</p>
+  <div class="grid3">
+    <article class="card lift viz-card feature">
+      <div class="viz"><p class="cap">How it works</p><ol class="flow" aria-label="How it works"><li><span>Lease PDF, ~200 pages</span></li><li><span>Vantage NLP splits clauses</span></li><li><span>De-identify</span></li><li class="ai"><span>GPT-4.1 mini</span></li><li><span>Validation rules</span></li><li><span>~30 fields to the system</span></li></ol><p class="branch"><span aria-hidden="true">↳</span> doubtful fields go to a person</p></div>
+      <div class="body">
+        <span class="kick">Avolon · Aircraft leasing</span>
+        <h3>Pulling 30 fields out of 200-page leases with an LLM</h3>
+        <p><b>Problem:</b> analysts read each lease by hand, 30 to 60 minutes a contract, about 300 a month.</p>
+        <p><b>What I built:</b> Vantage NLP finds the clauses, only de-identified text reaches GPT-4.1 mini, and a person checks the doubtful fields.</p>
+        <div class="big">&lt; 1 min<small>per contract, about 90% field accuracy</small></div>
+        <ul class="tags"><li>ABBYY Vantage</li><li>OpenAI API</li><li>De-identification</li></ul>
+        <a class="more" href="work/avolon.html">Read the case study</a>
+      </div>
     </article>
-    <article class="card lift">
-      <span class="kick">Ryanair · Accounts payable</span>
-      <h3>From a three-supplier pilot to every supplier in two months</h3>
-      <p>Templates, invoice versus credit-note classification, and machine learning for the long tail.</p>
-      <div class="big">100K docs<small>in 6 months, 55% straight-through</small></div>
-      <ul class="tags"><li>Templates</li><li>Classification</li><li>PO matching</li></ul>
-      <a class="more" href="work/ryanair.html">Read the case study</a>
+    <article class="card lift viz-card">
+      <div class="viz"><p class="cap">How it works</p><ol class="flow" aria-label="How it works"><li><span>Supplier docs</span></li><li><span>Invoice or credit note?</span></li><li class="ai"><span>Template or ML</span></li><li><span>Match to PO</span></li><li><span>Post</span></li></ol><p class="branch"><span aria-hidden="true">↳</span> anything that fails goes to a person</p></div>
+      <div class="body">
+        <span class="kick">Ryanair · Accounts payable</span>
+        <h3>From a three-supplier pilot to every supplier in two months</h3>
+        <p>Templates for fixed layouts, invoice versus credit-note classification, and machine learning for the long tail.</p>
+        <div class="big">100K docs<small>in 6 months, 55% straight-through</small></div>
+        <ul class="tags"><li>Templates</li><li>Classification</li><li>PO matching</li></ul>
+        <a class="more" href="work/ryanair.html">Read the case study</a>
+      </div>
     </article>
-    <article class="card lift">
-      <span class="kick">Logistics client · Then a product add-on</span>
-      <h3>A fuzzy-matching engine for a 100K-record catalogue</h3>
-      <p>Weighted field scores plus Levenshtein distance, so near misses still find the right record.</p>
-      <div class="big">Resold<small>as an add-on, Ryanair included</small></div>
-      <ul class="tags"><li>JavaScript</li><li>Levenshtein</li></ul>
-      <a class="more" href="work/fuzzy-matching.html">Read the case study</a>
+    <article class="card lift viz-card">
+      <div class="viz"><p class="cap">How it works</p><ol class="flow" aria-label="How it works"><li><span>Invoice line</span></li><li><span>Score weighted fields</span></li><li class="ai"><span>Levenshtein on text</span></li><li><span>Best match above threshold</span></li><li><span>Catalogue record</span></li></ol></div>
+      <div class="body">
+        <span class="kick">Logistics client · Then a product add-on</span>
+        <h3>A fuzzy-matching engine for a 100K-record catalogue</h3>
+        <p>Weighted field scores plus Levenshtein distance, so near misses still find the right record.</p>
+        <div class="big">Resold<small>as an add-on, Ryanair included</small></div>
+        <ul class="tags"><li>JavaScript</li><li>Levenshtein</li></ul>
+        <a class="more" href="work/fuzzy-matching.html">Read the case study</a>
+      </div>
     </article>
-    <article class="card lift">
-      <span class="kick">An Post · Secure intake</span>
-      <h3>Secure form processing with no stored secrets</h3>
-      <p>An Azure Function behind API Management, with a managed identity and Document Intelligence.</p>
-      <div class="big">0 secrets<small>stored in the flow, 2 more projects since</small></div>
-      <ul class="tags"><li>Azure Functions</li><li>APIM</li><li>Document Intelligence</li></ul>
-      <a class="more" href="work/an-post.html">Read the case study</a>
+    <article class="card lift viz-card">
+      <div class="viz"><p class="cap">How it works</p><ol class="flow" aria-label="How it works"><li><span>Power Apps form</span></li><li><span>Custom connector</span></li><li><span>API Management</span></li><li><span>Function + managed identity</span></li><li class="ai"><span>Document Intelligence</span></li><li><span>Staff review</span></li></ol></div>
+      <div class="body">
+        <span class="kick">An Post · Secure intake</span>
+        <h3>Secure form processing with no stored secrets</h3>
+        <p>An Azure Function behind API Management, with a managed identity and Document Intelligence.</p>
+        <div class="big">0 secrets<small>stored in the flow, 2 more projects since</small></div>
+        <ul class="tags"><li>Azure Functions</li><li>APIM</li><li>Document Intelligence</li></ul>
+        <a class="more" href="work/an-post.html">Read the case study</a>
+      </div>
     </article>
   </div>
 </section>
@@ -116,27 +129,37 @@
 <section aria-labelledby="lab">
   <div class="sh"><span class="n">03</span><h2 id="lab">AI Builder Lab</h2><a class="side" href="https://github.com/viveksharma0805">All repos on GitHub</a></div>
   <p class="lede">Small projects I build in public, one at a time, on public or synthetic data only. Each one gets an eval before I call it done.</p>
-  <div class="grid3">
-    <article class="card">
-      <div class="top"><span>Phase 0</span><span class="st ship">Shipped</span></div>
-      <h3>Hello AI APIs</h3>
-      <p>One Python script that sends the same prompt to the Claude API and the OpenAI API. Keys live in environment variables, never in Git.</p>
-      <a class="more" href="https://github.com/viveksharma0805/hello-ai-apis">View the repo</a>
-      <div class="stack">Python · Anthropic SDK · OpenAI SDK</div>
+  <div class="grid2">
+    <article class="card lift viz-card feature">
+      <div class="viz"><p class="cap">How it works</p><ol class="flow" aria-label="How it works"><li><span>Invoice PDF</span></li><li class="ai"><span>Claude Haiku 5.5</span></li><li><span>JSON, fixed schema</span></li><li><span>7 business rules</span></li><li><span>Straight through</span></li></ol><p class="branch"><span aria-hidden="true">↳</span> any rule fails: human review</p></div>
+      <div class="body">
+        <div class="top"><span>Phase 1</span><span class="st ship">Shipped</span></div>
+        <h3>Invoice to JSON, with an eval and a safety net</h3>
+        <p><b>Question:</b> which model should read invoices, and how do you catch it when it is wrong?</p>
+        <p><b>What I did:</b> tested four Claude and OpenAI models on 28 synthetic invoices, 10 of them deliberately hard, and added business rules that catch silent errors.</p>
+        <div class="big">28/28<small>Claude Haiku 5.5, no silent errors, about $0.0005 an invoice</small></div>
+        <ul class="tags"><li>Python</li><li>Claude / OpenAI APIs</li><li>Pydantic</li><li>Streamlit</li></ul>
+        <a class="more" href="lab/invoice-extractor.html">Read the case study</a>
+      </div>
     </article>
-    <article class="card">
-      <div class="top"><span>Phase 1</span><span class="st ship">Shipped</span></div>
-      <h3>Invoice to JSON, with an eval and a safety net</h3>
-      <p>Four Claude and OpenAI models tested on 28 synthetic invoices. <b>Pick: Claude Haiku 5.5</b>, 28/28 correct with no silent errors, at about $0.0005 an invoice.</p>
-      <p><b>Live version:</b> coming in Phase 4. Today the demo below shows recorded runs.</p>
-      <a class="more" href="lab/invoice-extractor.html">Read the case study</a>
-      <div class="stack">Python · Claude / OpenAI APIs · Pydantic · Streamlit</div>
+    <article class="card lift viz-card">
+      <div class="viz"><p class="cap">How it works</p><ol class="flow" aria-label="How it works"><li><span>One prompt</span></li><li class="ai"><span>Claude API + OpenAI API</span></li><li><span>Compare replies</span></li></ol></div>
+      <div class="body">
+        <div class="top"><span>Phase 0</span><span class="st ship">Shipped</span></div>
+        <h3>Hello AI APIs</h3>
+        <p>One Python script that sends the same prompt to the Claude API and the OpenAI API. Keys live in environment variables, never in Git.</p>
+        <ul class="tags"><li>Python</li><li>Anthropic SDK</li><li>OpenAI SDK</li></ul>
+        <a class="more" href="https://github.com/viveksharma0805/hello-ai-apis">View the repo</a>
+      </div>
     </article>
-    <article class="card">
-      <div class="top"><span>Phase 3, next</span><span class="st">Planned</span></div>
-      <h3>RAG over insurer coverage policies</h3>
-      <p>Questions answered from public health-insurer coverage policies. Every answer cites its passage, or the system says "I don't know".</p>
-      <div class="stack">Eval: citation accuracy, correct abstention</div>
+    <article class="card viz-card">
+      <div class="viz"><p class="cap">The plan</p><ol class="flow" aria-label="The plan"><li><span>Question</span></li><li><span>Search the policies</span></li><li class="ai"><span>LLM answers</span></li><li><span>Cites the passage</span></li></ol><p class="branch"><span aria-hidden="true">↳</span> no good passage: says "I don't know"</p></div>
+      <div class="body">
+        <div class="top"><span>Phase 3, next</span><span class="st">Planned</span></div>
+        <h3>RAG over insurer coverage policies</h3>
+        <p>Questions answered from public health-insurer coverage policies. Every answer cites its passage, or the system says "I don't know".</p>
+        <ul class="tags"><li>Eval: citation accuracy</li><li>Eval: correct abstention</li></ul>
+      </div>
     </article>
   </div>
 

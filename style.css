@@ -295,3 +295,31 @@ footer.plain .wrap{border-top:1px solid var(--line)}
 .diagram{width:100%;height:auto;display:block}
 .d-sm{display:none}
 @media (max-width:640px){.d-lg{display:none}.d-sm{display:block}}
+
+/* project cards with a "how it works" panel on top (home page) */
+.card.viz-card{padding:0;overflow:hidden;gap:0}
+.viz-card .body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.viz-card .body p b{color:var(--ink);font-weight:600}
+.viz{background:radial-gradient(120% 90% at 0% 0%,#2E2B24 0%,#1A1915 60%);color:#F1EDE4;padding:24px 22px;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.viz .cap{margin:0;font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#948E83}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 6px}
+.flow li{display:flex;align-items:center;gap:6px;font-size:14.5px;line-height:1.25}
+.flow li span{padding:7px 13px;border:1px solid rgba(241,237,228,.25);border-radius:999px;background:rgba(241,237,228,.06)}
+.flow li.ai span{background:var(--acc);border-color:var(--acc);color:#1A1915;font-weight:600}
+.flow li:not(:last-child)::after{content:"→";color:#948E83;font-size:15px}
+.viz .branch{margin:0;font:13px var(--mono);color:#D9D3C6}
+.viz .branch span{color:var(--acc)}
+.card.feature{grid-column:1/-1;flex-direction:row}
+.card.feature .viz{flex:1 1 52%;min-height:260px;padding:32px}
+.card.feature .body{flex:1 1 48%;padding:30px 32px}
+.card.feature .flow li{font-size:15.5px}
+@media (max-width:760px){
+  .card.feature{flex-direction:column}
+  .card.feature .viz{min-height:0;padding:24px 22px}
+  .card.feature .body{padding:22px 24px 26px}
+  .viz{min-height:0}
+}
+:root[data-theme="dark"] .viz{background:radial-gradient(120% 90% at 0% 0%,#262319 0%,#0E0D0B 60%)}
+:root[data-theme="dark"] .card.feature .viz{border-right:1px solid var(--line)}
+:root[data-theme="dark"] .viz-card:not(.feature) .viz{border-bottom:1px solid var(--line)}
+@media (max-width:760px){:root[data-theme="dark"] .card.feature .viz{border-right:0;border-bottom:1px solid var(--line)}}
